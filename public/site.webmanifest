@@ -1,0 +1,21 @@
+{
+  "name": "Hypebite",
+  "short_name": "Hypebite",
+  "description": "Power your next project with Hypebite. Explore Minecraft Hosting, Discord Bot Hosting and VPS Hosting at affordable prices.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

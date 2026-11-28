@@ -1,0 +1,464 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --accent-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #10b981;
+}
+
+@property --accent-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #34d399;
+}
+
+@property --accent-deep {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #059669;
+}
+
+@property --accent-contrast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #04130d;
+}
+
+@property --ambient-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(16, 185, 129, 0.22);
+}
+
+@property --ambient-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(5, 150, 105, 0.14);
+}
+
+@property --accent-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(52, 211, 153, 0.42);
+}
+
+@property --accent-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(16, 185, 129, 0.12);
+}
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #090909;
+  --bg-secondary: #111111;
+  --bg-card: #171717;
+  --bg-elevated: #202020;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-color: #292929;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #090909;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.11);
+  --btn-secondary-border: rgba(255, 255, 255, 0.16);
+  --nav-solid-bg: rgba(9, 9, 9, 0.94);
+  --dropdown-bg: rgba(17, 17, 17, 0.98);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --surface-active: rgba(255, 255, 255, 0.1);
+  --shadow-card: 0 24px 60px -28px rgba(0, 0, 0, 0.92);
+  --shadow-nav: 0 14px 34px -18px rgba(0, 0, 0, 0.9);
+  --shadow-dropdown: 0 26px 60px -18px rgba(0, 0, 0, 0.92);
+  --selection-bg: rgba(255, 255, 255, 0.2);
+  --selection-text: #ffffff;
+  --canvas-base: #090909;
+  --brand-platinum: #ffffff;
+  --brand-silver: #a1a1aa;
+  --brand-charcoal: #171717;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-main: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-card: #f4f4f5;
+  --bg-elevated: #ffffff;
+  --text-primary: #090909;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-color: #e4e4e7;
+  --border-subtle: rgba(9, 9, 9, 0.08);
+  --btn-primary-bg: #090909;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: rgba(9, 9, 9, 0.04);
+  --btn-secondary-hover: rgba(9, 9, 9, 0.08);
+  --btn-secondary-border: rgba(9, 9, 9, 0.14);
+  --nav-solid-bg: rgba(255, 255, 255, 0.94);
+  --dropdown-bg: rgba(255, 255, 255, 0.98);
+  --surface-hover: rgba(9, 9, 9, 0.04);
+  --surface-active: rgba(9, 9, 9, 0.08);
+  --shadow-card: 0 18px 44px -26px rgba(9, 9, 9, 0.16);
+  --shadow-nav: 0 10px 28px -18px rgba(9, 9, 9, 0.14);
+  --shadow-dropdown: 0 24px 52px -20px rgba(9, 9, 9, 0.18);
+  --selection-bg: rgba(9, 9, 9, 0.14);
+  --selection-text: #090909;
+  --canvas-base: #ffffff;
+  --brand-platinum: #090909;
+  --brand-silver: #52525b;
+  --brand-charcoal: #f4f4f5;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes hb-border-spin {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hb-animated-border {
+  background-size: 220% 220%;
+  animation: hb-border-spin 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-animated-border {
+    animation: none;
+  }
+}
+
+.dynamic-theme-root {
+  transition:
+    --accent-primary 700ms cubic-bezier(0.33, 0.05, 0.25, 1),
+    --accent-secondary 700ms cubic-bezier(0.33, 0.05, 0.25, 1),
+    --accent-deep 700ms cubic-bezier(0.33, 0.05, 0.25, 1),
+    --accent-contrast 700ms cubic-bezier(0.33, 0.05, 0.25, 1),
+    --ambient-primary 700ms cubic-bezier(0.33, 0.05, 0.25, 1),
+    --ambient-secondary 700ms cubic-bezier(0.33, 0.05, 0.25, 1),
+    --accent-border 700ms cubic-bezier(0.33, 0.05, 0.25, 1),
+    --accent-surface 700ms cubic-bezier(0.33, 0.05, 0.25, 1);
+}
+
+.accent-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--accent-contrast);
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accent-btn-primary:hover {
+  background-color: var(--accent-secondary);
+}
+
+.accent-focus-ring:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+@property --mc-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #16a34a;
+}
+
+@property --mc-accent-bright {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4ade80;
+}
+
+@property --mc-accent-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #86efac;
+}
+
+@property --mc-accent-deep {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0e6f29;
+}
+
+@property --mc-accent-contrast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --mc-accent-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(34, 197, 94, 0.58);
+}
+
+@property --mc-accent-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(34, 197, 94, 0.09);
+}
+
+@property --mc-accent-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(34, 197, 94, 0.24);
+}
+
+@property --mc-ambient-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(34, 197, 94, 0.14);
+}
+
+@property --mc-ambient-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(16, 185, 129, 0.05);
+}
+
+.mc-tier-theme-root {
+  transition:
+    --mc-accent 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-accent-bright 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-accent-soft 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-accent-deep 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-accent-contrast 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-accent-border 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-accent-surface 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-accent-glow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-ambient-primary 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --mc-ambient-secondary 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-tier-focus:focus-visible {
+  outline: 2px solid var(--mc-accent-bright);
+  outline-offset: 3px;
+}
+
+@property --bot-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5865f2;
+}
+
+@property --bot-accent-bright {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #818cf8;
+}
+
+@property --bot-accent-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c7d2fe;
+}
+
+@property --bot-accent-deep {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4338ca;
+}
+
+@property --bot-accent-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(129, 140, 248, 0.56);
+}
+
+@property --bot-accent-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(99, 102, 241, 0.11);
+}
+
+@property --bot-accent-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(99, 102, 241, 0.30);
+}
+
+@property --bot-ambient-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(88, 101, 242, 0.18);
+}
+
+@property --bot-ambient-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(139, 92, 246, 0.08);
+}
+
+.bot-theme-root {
+  transition:
+    --bot-accent 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-accent-bright 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-accent-soft 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-accent-deep 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-accent-border 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-accent-surface 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-accent-glow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-ambient-primary 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    --bot-ambient-secondary 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bot-focus:focus-visible {
+  outline: 2px solid var(--bot-accent-bright);
+  outline-offset: 3px;
+}
+
+@property --vps-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2563eb;
+}
+
+@property --vps-accent-bright {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #60a5fa;
+}
+
+@property --vps-accent-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bfdbfe;
+}
+
+@property --vps-accent-deep {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1d4ed8;
+}
+
+@property --vps-accent-contrast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --vps-accent-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(59, 130, 246, 0.62);
+}
+
+@property --vps-accent-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(37, 99, 235, 0.11);
+}
+
+@property --vps-accent-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(59, 130, 246, 0.32);
+}
+
+@property --vps-ambient-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(37, 99, 235, 0.18);
+}
+
+@property --vps-ambient-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(14, 165, 233, 0.08);
+}
+
+.vps-theme-root {
+  transition:
+    --vps-accent 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-accent-bright 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-accent-soft 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-accent-deep 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-accent-contrast 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-accent-border 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-accent-surface 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-accent-glow 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-ambient-primary 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --vps-ambient-secondary 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vps-focus:focus-visible {
+  outline: 2px solid var(--vps-accent-bright);
+  outline-offset: 3px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dynamic-theme-root,
+  .mc-tier-theme-root,
+  .bot-theme-root,
+  .vps-theme-root {
+    transition-duration: 150ms;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

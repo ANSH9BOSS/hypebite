@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- HYPEBITE_SEO_START -->
+    <title>Hypebite — Premium Hosting, Affordable Pricing</title>
+    <meta
+      name="description"
+      content="Power your next project with Hypebite. Explore Minecraft Hosting, Discord Bot Hosting and VPS Hosting at affordable prices."
+    />
+    <link rel="canonical" href="https://hypebite.host/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hypebite" />
+    <meta property="og:title" content="Hypebite — Premium Hosting, Affordable Pricing" />
+    <meta
+      property="og:description"
+      content="Power your next project with Hypebite. Explore Minecraft Hosting, Discord Bot Hosting and VPS Hosting at affordable prices."
+    />
+    <meta property="og:url" content="https://hypebite.host/" />
+    <meta property="og:image" content="https://hypebite.host/og-image.png" />
+    <meta property="og:image:secure_url" content="https://hypebite.host/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Hypebite Minecraft, Discord Bot and VPS Hosting" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hypebite — Premium Hosting, Affordable Pricing" />
+    <meta
+      name="twitter:description"
+      content="Power your next project with Hypebite. Explore Minecraft Hosting, Discord Bot Hosting and VPS Hosting."
+    />
+    <meta name="twitter:image" content="https://hypebite.host/og-image.png" />
+    <meta name="twitter:image:alt" content="Hypebite Minecraft, Discord Bot and VPS Hosting" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hypebite.host/#organization","name":"Hypebite","url":"https://hypebite.host/","logo":{"@type":"ImageObject","url":"https://hypebite.host/android-chrome-512x512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://hypebite.host/#website","url":"https://hypebite.host/","name":"Hypebite","description":"Power your next project with Hypebite. Explore Minecraft Hosting, Discord Bot Hosting and VPS Hosting at affordable prices.","publisher":{"@id":"https://hypebite.host/#organization"}}]}</script>
+    <!-- HYPEBITE_SEO_END -->
+
+    <meta name="theme-color" content="#090909" />
+    <meta name="application-name" content="Hypebite" />
+    <meta name="apple-mobile-web-app-title" content="Hypebite" />
+
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('hypebite-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'dark');
+          root.classList.toggle('light', theme === 'light');
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#090909');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/optimized/hypebite-logo.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/optimized/hero-minecraft.webp"
+      fetchpriority="high"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-[var(--selection-bg)] selection:text-[var(--selection-text)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
