@@ -1,6 +1,8 @@
 
 export const HYPEBITE_PANEL_URL = 'https://panel.hypebite.host/';
 export const HYPEBITE_BILLING_URL = 'https://billing.hypebite.host/';
+export const HYPEBITE_SUPPORT_EMAIL = 'support@hypebite.host';
+export const HYPEBITE_MAIL_EMAIL = 'mail@hypebite.host';
 
 function resolveStatusUrl(): string {
   const raw = import.meta.env.VITE_HYPEBITE_STATUS_URL;
@@ -49,19 +51,19 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
     id: 'general',
     department: 'General Enquiries',
     description: 'Questions about Hypebite hosting and general information.',
-    address: 'mail@hypebite.host',
+    address: HYPEBITE_MAIL_EMAIL,
     icon: 'mail',
-    confirmed: false,
-    enabled: false,
+    confirmed: true,
+    enabled: true,
   },
   {
     id: 'support',
     department: 'Technical Support',
     description: 'Assistance with servers, configurations, and technical issues.',
-    address: 'support@hypebite.host',
+    address: HYPEBITE_SUPPORT_EMAIL,
     icon: 'life-buoy',
-    confirmed: false,
-    enabled: false,
+    confirmed: true,
+    enabled: true,
   },
   {
     id: 'billing',

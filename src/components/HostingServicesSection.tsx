@@ -11,6 +11,7 @@ import {
   type HostingServiceConfig,
 } from '../config/services';
 import { ServiceCatalogIcon } from './ServiceCatalogIcon';
+import { BorderBeamPanel } from './ui/border-beam-panel';
 
 export interface HostingServicesSectionProps {
   services: HostingServiceConfig[];
@@ -138,8 +139,18 @@ function InteractiveServiceCard({
           stiffness: 320,
           damping: 22,
         }}
-        className="group relative flex h-full flex-col rounded-[12px] border border-white/[0.08] bg-[#181924] transition-[border-color,box-shadow] duration-300 ease-out will-change-transform hover:border-[color:var(--card-border-hover)] hover:shadow-[0_28px_54px_-18px_rgba(0,0,0,0.85)]"
+        className="group relative flex h-full flex-col rounded-[12px] transition-shadow duration-300 ease-out will-change-transform hover:shadow-[0_28px_54px_-18px_rgba(0,0,0,0.85)]"
       >
+        <BorderBeamPanel
+          beams={2}
+          colors={[catalog.accentColor, '#38bdf8']}
+          thickness={1.5}
+          radius={12}
+          glow={false}
+          seed={index + 1}
+          reducedMotion={reducedMotion}
+          className="flex h-full flex-col border-white/[0.08] bg-[#181924] p-0"
+        >
         {!reducedMotion && (
           <motion.div
             className="pointer-events-none absolute inset-0 rounded-[11px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -309,6 +320,7 @@ function InteractiveServiceCard({
             aria-hidden="true"
           />
         </a>
+        </BorderBeamPanel>
       </motion.article>
     </motion.div>
   );

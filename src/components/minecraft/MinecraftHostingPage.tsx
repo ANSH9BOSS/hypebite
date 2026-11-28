@@ -3,6 +3,10 @@ import { Clock, MemoryStick, Minus, Plus, RotateCcw, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { BillingCycle } from '../../config/billing';
 import {
+  HYPEBITE_MAIL_EMAIL,
+  HYPEBITE_SUPPORT_EMAIL,
+} from '../../config/contact';
+import {
   MINECRAFT_TESTING_CPUS,
   MINECRAFT_TESTING_MAX_HOURS,
   MINECRAFT_TESTING_MAX_RAM_GB,
@@ -556,6 +560,21 @@ export function MinecraftHostingPage({
                 Need help picking the right Minecraft hosting tier or RAM
                 allocation for your server? Our support team is ready to assist.
               </p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={`mailto:${HYPEBITE_SUPPORT_EMAIL}`}
+                  className="mc-tier-focus inline-flex items-center rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#dce2ee] transition-colors hover:border-white/25 hover:text-white"
+                >
+                  {HYPEBITE_SUPPORT_EMAIL}
+                </a>
+                <a
+                  href={`mailto:${HYPEBITE_MAIL_EMAIL}`}
+                  className="mc-tier-focus inline-flex items-center rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#dce2ee] transition-colors hover:border-white/25 hover:text-white"
+                >
+                  {HYPEBITE_MAIL_EMAIL}
+                </a>
+              </div>
 
               <div className="mt-6 flex justify-end">
                 <button

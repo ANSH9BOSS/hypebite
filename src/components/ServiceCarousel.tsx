@@ -212,7 +212,6 @@ export function ServiceCarousel({
               >
                 <ServiceCard
                   service={service}
-                  index={index}
                   isActive={isActive}
                   progress={progress}
                   isAutoplayActive={isAutoplayActive}
@@ -252,7 +251,6 @@ export function ServiceCarousel({
             >
               <ServiceCard
                 service={service}
-                index={index}
                 isActive={isActive}
                 progress={progress}
                 isAutoplayActive={isAutoplayActive}

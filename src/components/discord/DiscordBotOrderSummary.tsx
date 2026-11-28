@@ -9,6 +9,7 @@ import type { DiscordBotHostingPlan } from '../../config/discordBotHosting';
 import { HYPEBITE_BILLING_URL } from '../../config/minecraftHosting';
 import { MC_EASE_PRIMARY, MC_TIMING } from '../../config/minecraftMotion';
 import { AnimatedPrice } from '../minecraft/AnimatedPrice';
+import { BorderBeamPanel } from '../ui/border-beam-panel';
 
 export interface DiscordBotOrderSummaryProps {
   confirmedPlan: DiscordBotHostingPlan | null;
@@ -28,10 +29,16 @@ export function DiscordBotOrderSummary({
     ? calculateCyclePrice(confirmedPlan.monthlyPrice, billingCycle)
     : null;
   return (
-    <aside
-      aria-label="Order summary"
-      className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#11131b] p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.92)] lg:sticky lg:top-24"
-    >
+    <aside aria-label="Order summary" className="lg:sticky lg:top-24">
+      <BorderBeamPanel
+        beams={2}
+        colors={[confirmedPlan?.theme.accentBright ?? '#818cf8', '#38bdf8']}
+        thickness={2}
+        radius={16}
+        glow
+        reducedMotion={reducedMotion}
+        className="border-white/[0.09] bg-[#11131b] p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.92)]"
+      >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
@@ -229,6 +236,7 @@ export function DiscordBotOrderSummary({
           )}
         </div>
       </div>
+      </BorderBeamPanel>
     </aside>
   );
 }

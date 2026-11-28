@@ -8,6 +8,7 @@ import {
   type PlanetaryPlanConfig,
 } from '../../config/minecraftHosting';
 import { MC_EASE_PRIMARY } from '../../config/minecraftMotion';
+import { BorderBeamPanel } from '../ui/border-beam-panel';
 import { AnimatedPrice } from './AnimatedPrice';
 import { BillingRedirectButton } from './BillingRedirectButton';
 import { useTierTheme } from './TierThemeProvider';
@@ -60,10 +61,19 @@ export function OrderSummary({
       : null;
 
   return (
-    <aside
-      aria-label="Order summary"
-      className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#11131b] p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.92)] lg:sticky lg:top-24"
-    >
+    <aside aria-label="Order summary" className="lg:sticky lg:top-24">
+      <BorderBeamPanel
+        beams={2}
+        colors={[
+          isHourly ? testingCpu.theme.accentBright : tier.theme.accentBright,
+          '#38bdf8',
+        ]}
+        thickness={2}
+        radius={16}
+        glow
+        reducedMotion={reducedMotion}
+        className="border-white/[0.09] bg-[#11131b] p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.92)]"
+      >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
@@ -277,6 +287,7 @@ export function OrderSummary({
           <BillingRedirectButton disabled={!hasSelection} />
         </div>
       </div>
+      </BorderBeamPanel>
     </aside>
   );
 }

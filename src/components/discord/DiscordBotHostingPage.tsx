@@ -2,6 +2,10 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { BillingCycle } from '../../config/billing';
+import {
+  HYPEBITE_MAIL_EMAIL,
+  HYPEBITE_SUPPORT_EMAIL,
+} from '../../config/contact';
 import { DISCORD_BOT_HOSTING_PLANS } from '../../config/discordBotHosting';
 import type { DiscordBotPlanId } from '../../config/discordBotPlans';
 import {
@@ -232,6 +236,21 @@ export function DiscordBotHostingPage({
               <p className="mt-2.5 text-sm leading-relaxed text-[#a4abb9]">
                 Need help picking the right Discord Bot Hosting plan for your project? Our team is ready to assist.
               </p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={`mailto:${HYPEBITE_SUPPORT_EMAIL}`}
+                  className="bot-focus inline-flex items-center rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#dce2ee] transition-colors hover:border-white/25 hover:text-white"
+                >
+                  {HYPEBITE_SUPPORT_EMAIL}
+                </a>
+                <a
+                  href={`mailto:${HYPEBITE_MAIL_EMAIL}`}
+                  className="bot-focus inline-flex items-center rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#dce2ee] transition-colors hover:border-white/25 hover:text-white"
+                >
+                  {HYPEBITE_MAIL_EMAIL}
+                </a>
+              </div>
 
               <div className="mt-6 flex justify-end">
                 <button

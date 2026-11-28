@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { VPS_DISCORD_SUPPORT_TEXT } from '../../config/vpsHosting';
 import { MC_EASE_PRIMARY } from '../../config/minecraftMotion';
 import { AnimatedPrice } from '../minecraft/AnimatedPrice';
+import { BorderBeamPanel } from '../ui/border-beam-panel';
 import { DiscordActionButton } from './DiscordCTA';
 import { useVPSTheme } from './VPSThemeProvider';
 
@@ -9,10 +10,16 @@ export function VPSEnquiryPanel() {
   const { category, reducedMotion } = useVPSTheme();
 
   return (
-    <aside
-      aria-label="VPS enquiry summary"
-      className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#11131b] p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.92)] lg:sticky lg:top-24"
-    >
+    <aside aria-label="VPS enquiry summary" className="lg:sticky lg:top-24">
+      <BorderBeamPanel
+        beams={2}
+        colors={[category.theme.accentBright, '#22c55e']}
+        thickness={2}
+        radius={16}
+        glow
+        reducedMotion={reducedMotion}
+        className="border-white/[0.09] bg-[#11131b] p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.92)]"
+      >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
@@ -109,6 +116,7 @@ export function VPSEnquiryPanel() {
           />
         </div>
       </div>
+      </BorderBeamPanel>
     </aside>
   );
 }

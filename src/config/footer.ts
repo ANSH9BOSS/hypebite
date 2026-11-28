@@ -1,8 +1,10 @@
 import { HYPEBITE_DISCORD_INVITE_URL } from './community';
 import {
   HYPEBITE_BILLING_URL,
+  HYPEBITE_MAIL_EMAIL,
   HYPEBITE_PANEL_URL,
   HYPEBITE_STATUS_URL,
+  HYPEBITE_SUPPORT_EMAIL,
 } from './contact';
 
 export type FooterSocialPlatform =
@@ -114,6 +116,12 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
         kind: 'route',
         href: '/contact',
       },
+      {
+        id: 'general-mail',
+        label: HYPEBITE_MAIL_EMAIL,
+        kind: 'external',
+        href: `mailto:${HYPEBITE_MAIL_EMAIL}`,
+      },
     ],
   },
   {
@@ -149,6 +157,12 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
         label: 'Status Page',
         kind: 'external',
         href: HYPEBITE_STATUS_URL,
+      },
+      {
+        id: 'support-mail',
+        label: HYPEBITE_SUPPORT_EMAIL,
+        kind: 'external',
+        href: `mailto:${HYPEBITE_SUPPORT_EMAIL}`,
       },
       {
         id: 'discord-community',
@@ -190,6 +204,9 @@ function isValidConfiguredHref(href: string | null, kind: FooterLinkKind): boole
   if (!trimmed || trimmed === '#') return false;
 
   if (kind === 'external') {
+    if (trimmed.startsWith('mailto:')) {
+      return trimmed.length > 'mailto:'.length;
+    }
     try {
       const parsed = new URL(trimmed);
       return parsed.protocol === 'https:';

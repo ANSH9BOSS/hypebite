@@ -7,6 +7,8 @@ import {
   type FooterNavLink,
   type FooterSocialPlatform,
 } from '../config/footer';
+import { useTheme } from '../context/ThemeContext';
+import HalftoneWordmarkFooter from './ui/halftone-wordmark-footer';
 
 export interface FooterProps {
   reducedMotion: boolean;
@@ -66,6 +68,8 @@ export function Footer({
   onNavigateSection,
   onNavigate,
 }: FooterProps) {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const navGroups = getActiveFooterNavGroups();
   const socialLinks = getActiveSocialLinks();
   const currentYear = new Date().getFullYear();
@@ -113,7 +117,23 @@ export function Footer({
   };
 
   return (
-    <footer className="relative z-20 overflow-x-clip border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
+    <HalftoneWordmarkFooter
+      wordmark="hypebite"
+      height="620px"
+      dotGap={6}
+      radius={80}
+      crop={0.22}
+      grain={0.45}
+      interactive={!reducedMotion}
+      fontFamily='"Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif'
+      monoFamily='"JetBrains Mono", ui-monospace, monospace'
+      palette={
+        isLight
+          ? { background: '#f5f6f8', ink: '#14171f', warm: '#059669' }
+          : { background: '#090a0d', ink: '#e8ecf2', warm: '#34d399' }
+      }
+      className="z-20 border-t border-[var(--border-color)]"
+    >
       <motion.div
         initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -122,7 +142,7 @@ export function Footer({
           duration: reducedMotion ? 0.15 : 0.45,
           ease: FADE_EASE,
         }}
-        className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-20"
+        className="mx-auto max-w-7xl px-5 pb-40 pt-16 sm:px-8 sm:pb-48 lg:px-12 lg:pb-56 lg:pt-20"
       >
         <div className="mb-10 lg:mb-12">
           <button
@@ -209,8 +229,16 @@ export function Footer({
                         {link.kind === 'external' && link.href ? (
                           <a
                             href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            target={
+                              link.href.startsWith('mailto:')
+                                ? undefined
+                                : '_blank'
+                            }
+                            rel={
+                              link.href.startsWith('mailto:')
+                                ? undefined
+                                : 'noopener noreferrer'
+                            }
                             className="accent-focus-ring inline-flex min-h-[32px] items-center rounded text-[15px] font-normal text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--text-primary)]"
                           >
                             {link.label}
@@ -270,6 +298,6 @@ export function Footer({
           </p>
         </div>
       </motion.div>
-    </footer>
+    </HalftoneWordmarkFooter>
   );
 }

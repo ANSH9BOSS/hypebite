@@ -4,7 +4,6 @@ import type { HostingServiceConfig } from '../config/services';
 
 export interface ServiceCardProps {
   service: HostingServiceConfig;
-  index: number;
   isActive: boolean;
   progress: number;
   isAutoplayActive: boolean;
@@ -14,7 +13,6 @@ export interface ServiceCardProps {
 
 export const ServiceCard = memo(function ServiceCard({
   service,
-  index,
   isActive,
   progress,
   isAutoplayActive,
@@ -23,7 +21,6 @@ export const ServiceCard = memo(function ServiceCard({
 }: ServiceCardProps) {
   const [imgError, setImgError] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
-  const formattedNum = String(index + 1).padStart(2, '0');
   const barScale = isActive
     ? isAutoplayActive || progress > 0
       ? Math.max(0.03, Math.min(1, progress))
@@ -88,25 +85,7 @@ export const ServiceCard = memo(function ServiceCard({
         }}
       />
 
-      <div className="absolute inset-0 flex flex-col justify-between p-3.5 sm:p-4">
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className="font-mono text-[11px] font-medium tabular-nums tracking-wider transition-colors duration-300"
-            style={{
-              color: isActive
-                ? service.accent.secondary
-                : 'rgba(203, 213, 225, 0.72)',
-            }}
-          >
-            {formattedNum}
-          </span>
-          {isActive && (
-            <span className="text-[11px] font-medium text-slate-200/90">
-              Active
-            </span>
-          )}
-        </div>
-
+      <div className="absolute inset-0 flex flex-col justify-end p-3.5 sm:p-4">
         <div className="min-w-0">
           <p className="truncate font-display text-base font-bold tracking-tight text-white sm:text-lg">
             {service.shortLabel}
