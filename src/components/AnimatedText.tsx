@@ -23,7 +23,8 @@ export function AnimatedText({
   const Component = as;
 
   return (
-    <Component className={className} aria-label={text}>
+    <Component className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((word, idx) => (
         <span
           key={`${word}-${idx}`}
