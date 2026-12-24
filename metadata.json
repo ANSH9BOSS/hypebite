@@ -1,0 +1,6 @@
+{
+  "name": "Hypebite",
+  "description": "Power your next project with Hypebite. Explore Minecraft Hosting, Discord Bot Hosting and VPS Hosting at affordable prices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -19,6 +19,7 @@ import {
 import type { DiscordBotPlanId } from './config/discordBotPlans';
 import {
   MINECRAFT_TIERS,
+  PLANETARY_PLANS,
   clampTestingHours,
   clampTestingRamGb,
   getMinecraftTierFromPath,
@@ -105,6 +106,19 @@ function splitUrlParts(rawTarget: string): {
   };
 }
 
+function parseMinecraftPlanIndex(
+  pathname: string,
+  search: string
+): number | null {
+  const tier = getMinecraftTierFromPath(pathname);
+  if (!tier || !search) return null;
+  const params = new URLSearchParams(search);
+  const planParam = params.get('plan');
+  if (!planParam) return null;
+  const idx = PLANETARY_PLANS.findIndex((p) => p.id === planParam);
+  return idx >= 0 ? idx : null;
+}
+
 function HypebiteRouter() {
   const { selectById, isReducedMotion } = useHostingHeroContext();
   const [locationState, setLocationState] = useState<{
@@ -119,7 +133,15 @@ function HypebiteRouter() {
       : { pathname: '/', search: '' }
   );
 
-  const [activeCarouselIndex, setActiveCarouselIndex] = useState<number>(0);
+  const [activeCarouselIndex, setActiveCarouselIndex] = useState<number>(() => {
+    if (typeof window === 'undefined') return 0;
+    return (
+      parseMinecraftPlanIndex(
+        normalizePath(window.location.pathname),
+        window.location.search
+      ) ?? 0
+    );
+  });
   const [confirmedPlanId, setConfirmedPlanId] =
     useState<PlanetaryPlanId | null>(null);
   const [confirmPulseKey, setConfirmPulseKey] = useState<number>(0);
@@ -177,7 +199,10 @@ function HypebiteRouter() {
       const nextSearch = window.location.search;
       setLocationState({ pathname: nextPath, search: nextSearch });
 
-      if (isDiscordBotHostingPath(nextPath)) {
+      if (getMinecraftTierFromPath(nextPath)) {
+        const mcPlanIdx = parseMinecraftPlanIndex(nextPath, nextSearch);
+        if (mcPlanIdx !== null) setActiveCarouselIndex(mcPlanIdx);
+      } else if (isDiscordBotHostingPath(nextPath)) {
         const planIdx = parseDiscordBotPlanIndex(nextPath, nextSearch);
         if (planIdx !== null) setDiscordActiveIndex(planIdx);
       } else if (isVpsHostingPath(nextPath)) {
@@ -244,7 +269,12 @@ function HypebiteRouter() {
         selectById(options.serviceId);
       }
 
-      if (isDiscordBotHostingPath(parts.pathname)) {
+      if (getMinecraftTierFromPath(parts.pathname)) {
+        const mcPlanIdx = parseMinecraftPlanIndex(parts.pathname, parts.search);
+        if (mcPlanIdx !== null) {
+          setActiveCarouselIndex(mcPlanIdx);
+        }
+      } else if (isDiscordBotHostingPath(parts.pathname)) {
         const planIdx = parseDiscordBotPlanIndex(parts.pathname, parts.search);
         if (planIdx !== null) {
           setDiscordActiveIndex(planIdx);

@@ -8,10 +8,12 @@ import { Header } from './Header';
 import { HeroBackground } from './HeroBackground';
 import { HeroContent } from './HeroContent';
 import { HostingServicesSection } from './HostingServicesSection';
+import { MinecraftPlanPicker } from './MinecraftPlanPicker';
 import { ParticleLayer } from './ParticleLayer';
 import { PlatformPerksSection } from './PlatformPerksSection';
 import { ServiceCarousel } from './ServiceCarousel';
 import { TrustpilotSupportSection } from './TrustpilotSupportSection';
+import { WhyHypebiteSection } from './WhyHypebiteSection';
 
 export interface CinematicHeroProps {
   currentPath: string;
@@ -202,6 +204,18 @@ export function CinematicHero({
         services={services}
         reducedMotion={isReducedMotion}
         onExploreService={(service) => navigateToServicePlans(service.id)}
+      />
+
+      <WhyHypebiteSection reducedMotion={isReducedMotion} />
+
+      <MinecraftPlanPicker
+        reducedMotion={isReducedMotion}
+        onSelectPlan={(tier, planId) =>
+          onNavigate(`/minecraft/${tier}?plan=${planId}`, {
+            serviceId: 'minecraft',
+            hash: '#mc-configurator',
+          })
+        }
       />
 
       <PlatformPerksSection reducedMotion={isReducedMotion} />

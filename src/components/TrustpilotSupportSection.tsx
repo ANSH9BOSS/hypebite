@@ -242,7 +242,11 @@ function SupportCard({
                   : { y: -5, scale: 1.18, rotate: [0, -10, 8, 0] }
                 : { y: 0, scale: 1, rotate: 0 }
           }
-          transition={{ type: 'spring', stiffness: 360, damping: 18 }}
+          transition={{
+            y: { type: 'spring', stiffness: 360, damping: 18 },
+            scale: { type: 'spring', stiffness: 360, damping: 18 },
+            rotate: { duration: 0.45, ease: 'easeInOut' },
+          }}
           className="pointer-events-none absolute -top-5 left-5 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#f5b82e] text-[#140e02] shadow-[0_10px_22px_-6px_rgba(245,184,46,0.55)]"
         >
           {icon === 'clock' ? (

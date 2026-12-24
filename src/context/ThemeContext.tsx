@@ -113,39 +113,42 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         !prefersReducedMotion &&
         typeof docWithVt.startViewTransition === 'function'
       ) {
-        const x = origin?.x ?? window.innerWidth - 88;
-        const y = origin?.y ?? 40;
-        const endRadius = Math.hypot(
-          Math.max(x, window.innerWidth - x),
-          Math.max(y, window.innerHeight - y)
-        );
+        try {
+          const x = origin?.x ?? window.innerWidth - 88;
+          const y = origin?.y ?? 40;
+          const endRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
 
-        const transition = docWithVt.startViewTransition(() => {
-          flushSync(() => {
-            setThemeState(next);
+          const transition = docWithVt.startViewTransition(() => {
+            flushSync(() => {
+              setThemeState(next);
+            });
+            applyThemeToDom(next);
           });
-          applyThemeToDom(next);
-        });
 
-        transition.ready
-          .then(() => {
-            document.documentElement.animate(
-              {
-                clipPath: [
-                  `circle(0px at ${x}px ${y}px)`,
-                  `circle(${endRadius}px at ${x}px ${y}px)`,
-                ],
-              },
-              {
-                duration: 520,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                pseudoElement: '::view-transition-new(root)',
-              }
-            );
-          })
-          .catch(() => {
-          });
-        return;
+          transition.ready
+            .then(() => {
+              document.documentElement.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${endRadius}px at ${x}px ${y}px)`,
+                  ],
+                },
+                {
+                  duration: 520,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  pseudoElement: '::view-transition-new(root)',
+                }
+              );
+            })
+            .catch(() => {});
+          return;
+        } catch {
+          // Fall through to immediate theme update
+        }
       }
 
       const root = document.documentElement;
