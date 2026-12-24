@@ -27,10 +27,12 @@ import {
   Sparkles,
   Swords,
   Wind,
+  X,
   type LucideIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { HYPEBITE_DISCORD_INVITE_URL } from '../../config/community';
+import { GAME_COVER_IMAGES } from '../../config/gameCovers';
 import {
   GAME_CATEGORIES,
   GAME_SERVER_LOCATIONS,
@@ -100,25 +102,76 @@ export function GameHostingPage({
   const [selectedCategory, setSelectedCategory] = useState<'All' | GameCategory>(
     'All'
   );
+  const [sortBy, setSortBy] = useState<
+    'popular' | 'price-asc' | 'price-desc' | 'name-asc'
+  >('popular');
 
   const activeGame: GameCatalogEntry | undefined = slug
     ? getGameBySlug(slug)
     : undefined;
 
+  const directoryCards = useMemo(() => {
+    const minecraftCard = {
+      slug: 'minecraft',
+      name: 'Minecraft',
+      category: 'Sandbox' as GameCategory,
+      icon: 'pickaxe' as GameIconKey,
+      accentHex: '#22c55e',
+      startPrice: 35,
+      priceSuffix: '/GB',
+      href: '/minecraft/budget',
+      serviceId: 'minecraft',
+      tagline: 'Budget, Standard, Premium & Hourly Testing Lab',
+      coverSrc: GAME_COVER_IMAGES.minecraft,
+      popularRank: 0,
+    };
+
+    const otherCards = GAMES_CATALOG.map((game, idx) => ({
+      slug: game.slug,
+      name: game.shortName,
+      category: game.category,
+      icon: game.icon,
+      accentHex: game.accentHex,
+      startPrice: getGameStartingPrice(game),
+      priceSuffix: '',
+      href: `/games/${game.slug}`,
+      serviceId: undefined as string | undefined,
+      tagline: game.tagline,
+      coverSrc: GAME_COVER_IMAGES[game.slug],
+      popularRank: idx + 1,
+    }));
+
+    return [minecraftCard, ...otherCards];
+  }, []);
+
   const filteredGames = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return GAMES_CATALOG.filter((game) => {
+    const filtered = directoryCards.filter((card) => {
       const matchesCat =
-        selectedCategory === 'All' || game.category === selectedCategory;
+        selectedCategory === 'All' || card.category === selectedCategory;
       if (!matchesCat) return false;
       if (!q) return true;
       return (
-        game.name.toLowerCase().includes(q) ||
-        game.category.toLowerCase().includes(q) ||
-        game.tagline.toLowerCase().includes(q)
+        card.name.toLowerCase().includes(q) ||
+        card.category.toLowerCase().includes(q) ||
+        card.tagline.toLowerCase().includes(q)
       );
     });
-  }, [searchQuery, selectedCategory]);
+
+    return [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case 'price-asc':
+          return a.startPrice - b.startPrice;
+        case 'price-desc':
+          return b.startPrice - a.startPrice;
+        case 'name-asc':
+          return a.name.localeCompare(b.name);
+        case 'popular':
+        default:
+          return a.popularRank - b.popularRank;
+      }
+    });
+  }, [directoryCards, searchQuery, selectedCategory, sortBy]);
 
   const handleOrderPlan = () => {
     onNavigate('/contact');
@@ -219,27 +272,8 @@ export function GameHostingPage({
                 </motion.p>
               </div>
 
-              {/* Search & Category Filter */}
-              <div className="relative mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="relative w-full sm:max-w-xs">
-                  <Search
-                    className={`pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ${subtleText}`}
-                    aria-hidden="true"
-                  />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search games..."
-                    aria-label="Search game servers"
-                    className={`h-10 w-full rounded-xl border pl-10 pr-4 text-[14px] outline-none transition-colors ${
-                      isLight
-                        ? 'border-[#e4e4e7] bg-[#fafafa] text-[#090909] placeholder:text-[#71717a] focus:border-[#090909]'
-                        : 'border-white/[0.1] bg-[#141418] text-white placeholder:text-[#71717a] focus:border-white/50'
-                    }`}
-                  />
-                </div>
-
+              {/* Sort, Search & Category Filter */}
+              <div className="relative mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div
                   role="tablist"
                   aria-label="Filter games by category"
@@ -282,162 +316,190 @@ export function GameHostingPage({
                     );
                   })}
                 </div>
-              </div>
 
-              {/* Featured Minecraft Banner */}
-              {(selectedCategory === 'All' || selectedCategory === 'Sandbox') &&
-                (!searchQuery.trim() ||
-                  'minecraft'.includes(searchQuery.trim().toLowerCase())) && (
-                  <motion.a
-                    href="/minecraft/budget"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/minecraft/budget', { serviceId: 'minecraft' });
-                    }}
-                    whileHover={isReducedMotion ? undefined : { y: -3 }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-                    className={`group relative mt-8 flex flex-col justify-between gap-4 overflow-hidden rounded-2xl border p-6 transition-colors duration-200 sm:flex-row sm:items-center ${
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                  <label className="sr-only" htmlFor="games-dir-sort">
+                    Sort games
+                  </label>
+                  <select
+                    id="games-dir-sort"
+                    value={sortBy}
+                    onChange={(e) =>
+                      setSortBy(
+                        e.target.value as
+                          | 'popular'
+                          | 'price-asc'
+                          | 'price-desc'
+                          | 'name-asc'
+                      )
+                    }
+                    className={`accent-focus-ring h-11 cursor-pointer rounded-xl border px-3.5 text-[13.5px] font-medium outline-none transition-colors ${
                       isLight
-                        ? 'border-[#d4d4d8] bg-[#f4f4f5] hover:border-[#090909]'
-                        : 'border-emerald-400/30 bg-emerald-500/[0.06] hover:border-emerald-400/60'
+                        ? 'border-[#e4e4e7] bg-[#fafafa] text-[#090909] focus:border-[#090909]'
+                        : 'border-white/[0.1] bg-[#141418] text-white focus:border-white/50'
                     }`}
                   >
-                    <div className="flex items-start gap-4">
-                      <motion.div
-                        animate={
-                          isReducedMotion ? undefined : { y: [0, -3, 0] }
-                        }
-                        transition={{
-                          duration: 3.4,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }}
-                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
-                          isLight
-                            ? 'bg-[#090909] text-white'
-                            : 'bg-emerald-500/20 text-emerald-300'
-                        }`}
-                      >
-                        <Gamepad2 className="h-6 w-6" aria-hidden="true" />
-                      </motion.div>
-                      <div>
-                        <h2 className="font-display text-[20px] font-bold tracking-tight">
-                          Minecraft Server Hosting
-                        </h2>
-                        <p className={`mt-1 text-[14px] ${mutedText}`}>
-                          Budget (₹35/GB) · Standard (₹60/GB) · Premium (₹70/GB) ·
-                          Hourly Testing Lab
-                        </p>
-                      </div>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold">
-                      Explore Plans
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </motion.a>
-                )}
+                    <option value="popular">Most Popular</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name-asc">Name: A to Z</option>
+                  </select>
 
-              {/* Animated Game Grid */}
+                  <div className="relative w-full sm:w-[230px]">
+                    <Search
+                      className={`pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ${subtleText}`}
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search games..."
+                      aria-label="Search game servers"
+                      className={`accent-focus-ring h-11 w-full rounded-xl border pl-10 pr-9 text-[13.5px] outline-none transition-colors ${
+                        isLight
+                          ? 'border-[#e4e4e7] bg-[#fafafa] text-[#090909] placeholder:text-[#71717a] focus:border-[#090909]'
+                          : 'border-white/[0.1] bg-[#141418] text-white placeholder:text-[#71717a] focus:border-white/50'
+                      }`}
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery('')}
+                        aria-label="Clear search"
+                        className={`absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 transition-colors hover:text-[var(--text-primary)] ${mutedText}`}
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* 5-Column Visual Game Cards Grid */}
               <motion.div
                 layout
-                className="relative mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                className="relative mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
               >
                 <AnimatePresence mode="popLayout">
-                  {filteredGames.map((game, index) => {
-                    const startPrice = getGameStartingPrice(game);
-                    return (
-                      <motion.a
-                        key={game.slug}
-                        layout
-                        href={`/games/${game.slug}`}
+                  {filteredGames.map((game, index) => (
+                    <motion.article
+                      key={game.slug}
+                      layout
+                      initial={
+                        isReducedMotion
+                          ? { opacity: 1 }
+                          : { opacity: 0, y: 14, scale: 0.97 }
+                      }
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={
+                        isReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.95 }
+                      }
+                      transition={{
+                        duration: isReducedMotion ? 0.1 : 0.28,
+                        delay: isReducedMotion ? 0 : Math.min(index * 0.02, 0.2),
+                        ease: REVEAL_EASE,
+                      }}
+                      whileHover={isReducedMotion ? undefined : { y: -4 }}
+                      className={`group flex h-full flex-col overflow-hidden rounded-2xl border transition-colors duration-200 ${cardBg} ${
+                        isLight
+                          ? 'hover:border-[#090909]/30 hover:bg-white shadow-sm'
+                          : 'hover:border-white/[0.22] hover:bg-[#17171e]'
+                      }`}
+                    >
+                      <a
+                        href={game.href}
                         onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                            return;
+                          }
                           e.preventDefault();
-                          onNavigate(`/games/${game.slug}`);
+                          onNavigate(
+                            game.href,
+                            game.serviceId
+                              ? { serviceId: game.serviceId }
+                              : undefined
+                          );
                         }}
-                        initial={
-                          isReducedMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, y: 20, scale: 0.96 }
-                        }
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={
-                          isReducedMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, scale: 0.94 }
-                        }
-                        transition={{
-                          duration: isReducedMotion ? 0.12 : 0.34,
-                          delay: isReducedMotion ? 0 : Math.min(index * 0.03, 0.28),
-                          ease: REVEAL_EASE,
-                        }}
-                        whileHover={isReducedMotion ? undefined : { y: -6 }}
-                        className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 transition-colors duration-200 ${cardBg} ${
-                          isLight
-                            ? 'hover:border-[#090909] hover:shadow-[0_18px_36px_-22px_rgba(9,9,9,0.2)]'
-                            : 'hover:border-white/25 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.85)]'
-                        }`}
+                        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#0c0c11]"
                       >
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                          style={{ backgroundColor: isLight ? '#090909' : game.accentHex }}
-                        />
-
-                        <div>
-                          <div className="flex items-start justify-between gap-3">
+                        {game.coverSrc ? (
+                          <>
+                            <img
+                              src={game.coverSrc}
+                              alt={`${game.name} server hosting`}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                            />
                             <div
-                              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-110 ${
-                                isLight
-                                  ? 'border-[#e4e4e7] bg-white text-[#090909]'
-                                  : `${game.accentSoftClass} ${game.accentBorderClass} ${game.accentTextClass}`
-                              }`}
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/50 to-transparent"
+                            />
+                          </>
+                        ) : (
+                          <div
+                            className="relative flex h-full w-full items-center justify-center overflow-hidden"
+                            style={{
+                              background: `radial-gradient(85% 95% at 50% 25%, ${game.accentHex}44 0%, #101017 72%)`,
+                            }}
+                          >
+                            <div
+                              className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-black/30 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-110"
+                              style={{
+                                boxShadow: `0 8px 30px ${game.accentHex}33`,
+                              }}
                             >
-                              <GameIcon icon={game.icon} className="h-5 w-5" />
+                              <GameIcon icon={game.icon} className="h-7 w-7" />
                             </div>
-                            <span className={`text-[12px] font-medium ${subtleText}`}>
+                            <span className="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-white/85">
                               {game.category}
                             </span>
                           </div>
+                        )}
+                      </a>
 
-                          <h2 className="mt-4 font-display text-[20px] font-bold tracking-tight">
+                      <div className="flex flex-1 flex-col justify-between p-4">
+                        <div>
+                          <h2 className="font-display text-[17px] font-extrabold tracking-tight">
                             {game.name}
                           </h2>
-                          <p className={`mt-1.5 line-clamp-2 text-[14px] leading-[1.6] ${mutedText}`}>
-                            {game.description}
+                          <p
+                            className={`mt-0.5 text-[12.5px] font-medium tabular-nums ${mutedText}`}
+                          >
+                            Starts at {formatInrCurrency(game.startPrice)}
+                            {game.priceSuffix}
                           </p>
                         </div>
 
-                        <div
-                          className={`mt-6 flex items-center justify-between border-t pt-4 ${
-                            isLight ? 'border-[#e4e4e7]' : 'border-white/[0.08]'
-                          }`}
+                        <a
+                          href={game.href}
+                          onClick={(e) => {
+                            if (
+                              e.metaKey ||
+                              e.ctrlKey ||
+                              e.shiftKey ||
+                              e.altKey
+                            ) {
+                              return;
+                            }
+                            e.preventDefault();
+                            onNavigate(
+                              game.href,
+                              game.serviceId
+                                ? { serviceId: game.serviceId }
+                                : undefined
+                            );
+                          }}
+                          className="accent-focus-ring mt-4 inline-flex h-10 w-full items-center justify-center rounded-full bg-[#d9f96e] text-[13.5px] font-bold text-[#0b0d06] transition-all duration-200 hover:bg-[#e5ff8a] active:scale-[0.98]"
                         >
-                          <div className="tabular-nums">
-                            <span className={`block text-[11.5px] ${subtleText}`}>
-                              Starting at
-                            </span>
-                            <span className="font-mono text-[17px] font-bold">
-                              {formatInrCurrency(startPrice)}
-                              <span className={`text-[12px] font-normal ${mutedText}`}>
-                                /mo
-                              </span>
-                            </span>
-                          </div>
-
-                          <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold">
-                            {game.plans.length} Plans
-                            <ArrowRight
-                              className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                              aria-hidden="true"
-                            />
-                          </span>
-                        </div>
-                      </motion.a>
-                    );
-                  })}
+                          Start Now
+                        </a>
+                      </div>
+                    </motion.article>
+                  ))}
                 </AnimatePresence>
               </motion.div>
 

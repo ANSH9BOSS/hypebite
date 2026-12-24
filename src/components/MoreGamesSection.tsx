@@ -21,12 +21,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import heroArkImg from '../assets/images/hero_ark_1798099424607.jpg';
-import heroFivemImg from '../assets/images/hero_fivem_1798099426240.jpg';
-import heroHytaleImg from '../assets/images/hero_hytale_1798099421175.jpg';
-import heroPalworldImg from '../assets/images/hero_palworld_1798099424055.jpg';
-import heroRustImg from '../assets/images/hero_rust_1798099424771.jpg';
-import heroValheimImg from '../assets/images/hero_valheim_1798099427340.jpg';
+import { GAME_COVER_IMAGES } from '../config/gameCovers';
 import {
   GAME_CATEGORIES,
   GAME_SERVER_LOCATIONS,
@@ -81,16 +76,6 @@ const ICONS: Record<GameIconKey, LucideIcon> = {
   sparkles: Sparkles,
 };
 
-const COVER_IMAGES: Record<string, string> = {
-  minecraft: '/assets/optimized/hero-minecraft.webp',
-  hytale: heroHytaleImg,
-  rust: heroRustImg,
-  palworld: heroPalworldImg,
-  fivem: heroFivemImg,
-  ark: heroArkImg,
-  valheim: heroValheimImg,
-};
-
 export function MoreGamesSection({
   reducedMotion,
   onNavigate,
@@ -113,7 +98,7 @@ export function MoreGamesSection({
       priceSuffix: '/GB',
       href: '/minecraft/budget',
       serviceId: 'minecraft',
-      coverSrc: COVER_IMAGES.minecraft,
+      coverSrc: GAME_COVER_IMAGES.minecraft,
       popularRank: 0,
     };
 
@@ -126,7 +111,7 @@ export function MoreGamesSection({
       startPrice: getGameStartingPrice(game),
       priceSuffix: '',
       href: `/games/${game.slug}`,
-      coverSrc: COVER_IMAGES[game.slug],
+      coverSrc: GAME_COVER_IMAGES[game.slug],
       popularRank: idx + 1,
     }));
 
