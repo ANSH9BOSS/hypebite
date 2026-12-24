@@ -14,6 +14,7 @@ import { ParticleLayer } from './ParticleLayer';
 import { PlatformPerksSection } from './PlatformPerksSection';
 import { ServiceCarousel } from './ServiceCarousel';
 import { TrustpilotSupportSection } from './TrustpilotSupportSection';
+import { VdsSection } from './VdsSection';
 import { WhyHypebiteSection } from './WhyHypebiteSection';
 
 export interface CinematicHeroProps {
@@ -220,6 +221,8 @@ export function CinematicHero({
         reducedMotion={isReducedMotion}
         onNavigate={onNavigate}
       />
+
+      <VdsSection reducedMotion={isReducedMotion} />
 
       <WhyHypebiteSection reducedMotion={isReducedMotion} />
 
