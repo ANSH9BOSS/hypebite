@@ -54,6 +54,16 @@ const AboutPage = lazy(() =>
     default: m.AboutPage,
   }))
 );
+const AbusePage = lazy(() =>
+  import('./components/pages/AbusePage').then((m) => ({
+    default: m.AbusePage,
+  }))
+);
+const CareersPage = lazy(() =>
+  import('./components/pages/CareersPage').then((m) => ({
+    default: m.CareersPage,
+  }))
+);
 const ContactPage = lazy(() =>
   import('./components/pages/ContactPage').then((m) => ({
     default: m.ContactPage,
@@ -82,6 +92,11 @@ const PrivacyPolicyPage = lazy(() =>
 const SlaPage = lazy(() =>
   import('./components/pages/LegalDocumentPage').then((m) => ({
     default: m.SlaPage,
+  }))
+);
+const BillingPolicyPage = lazy(() =>
+  import('./components/pages/LegalDocumentPage').then((m) => ({
+    default: m.BillingPolicyPage,
   }))
 );
 const RefundPolicyPage = lazy(() =>
@@ -206,6 +221,11 @@ function HypebiteRouter() {
   const activeGameSlug = parseGameSlugFromPath(pathname);
   const isDdosRoute = pathname === '/ddos-protection';
   const isAboutRoute = pathname === '/about' || pathname === '/about-us';
+  const isAbuseRoute = pathname === '/abuse' || pathname === '/report-abuse';
+  const isCareersRoute =
+    pathname === '/careers' ||
+    pathname === '/staff-application' ||
+    pathname === '/join-our-team';
   const isTeamsRoute = pathname === '/teams';
   const isContactRoute = pathname === '/contact';
   const isTermsRoute =
@@ -214,6 +234,8 @@ function HypebiteRouter() {
     pathname === '/privacy-policy' || pathname === '/privacy';
   const isSlaRoute =
     pathname === '/sla' || pathname === '/service-level-agreement';
+  const isBillingRoute =
+    pathname === '/billing-policy' || pathname === '/billing';
   const isRefundRoute =
     pathname === '/refund-policy' || pathname === '/refunds';
 
@@ -471,6 +493,22 @@ function HypebiteRouter() {
     );
   }
 
+  if (isAbuseRoute) {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <AbusePage currentPath="/abuse" onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (isCareersRoute) {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <CareersPage currentPath="/careers" onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
   if (isTeamsRoute) {
     return (
       <Suspense fallback={renderRouteFallback}>
@@ -507,6 +545,14 @@ function HypebiteRouter() {
     return (
       <Suspense fallback={renderRouteFallback}>
         <SlaPage currentPath="/sla" onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (isBillingRoute) {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <BillingPolicyPage currentPath="/billing-policy" onNavigate={navigate} />
       </Suspense>
     );
   }

@@ -71,8 +71,8 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
     description: 'Invoices, renewals, payments, and account billing questions.',
     address: 'billing@hypebite.host',
     icon: 'wallet',
-    confirmed: false,
-    enabled: false,
+    confirmed: true,
+    enabled: true,
   },
   {
     id: 'abuse',
@@ -80,8 +80,8 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
     description: 'Report policy violations, security concerns, or network abuse.',
     address: 'abuse@hypebite.host',
     icon: 'shield-alert',
-    confirmed: false,
-    enabled: false,
+    confirmed: true,
+    enabled: true,
   },
   {
     id: 'partnerships',
@@ -89,8 +89,8 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
     description: 'Creator collaborations, community partnerships, and sponsorships.',
     address: 'partnerships@hypebite.host',
     icon: 'handshake',
-    confirmed: false,
-    enabled: false,
+    confirmed: true,
+    enabled: true,
   },
   {
     id: 'founder',
@@ -98,8 +98,8 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
     description: 'Direct correspondence for Hypebite Founder Pratham Singla.',
     address: 'pratham@hypebite.host',
     icon: 'crown',
-    confirmed: false,
-    enabled: false,
+    confirmed: true,
+    enabled: true,
   },
   {
     id: 'co-founder',
@@ -107,8 +107,8 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
     description: 'Direct correspondence for Hypebite Co-Founder Sagar.',
     address: 'sagar@hypebite.host',
     icon: 'user-check',
-    confirmed: false,
-    enabled: false,
+    confirmed: true,
+    enabled: true,
   },
 ];
 

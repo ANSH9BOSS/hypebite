@@ -6,7 +6,7 @@ import {
   HYPEBITE_SUPPORT_EMAIL,
 } from './contact';
 
-export type LegalDocId = 'terms' | 'privacy' | 'sla' | 'refund';
+export type LegalDocId = 'terms' | 'privacy' | 'sla' | 'billing' | 'refund';
 
 export type LegalCardIconId =
   | 'user'
@@ -45,7 +45,12 @@ export interface LegalSection {
 
 export interface LegalDocumentConfig {
   id: LegalDocId;
-  route: '/terms-of-service' | '/privacy-policy' | '/sla' | '/refund-policy';
+  route:
+    | '/terms-of-service'
+    | '/privacy-policy'
+    | '/sla'
+    | '/billing-policy'
+    | '/refund-policy';
   breadcrumbLabel: string;
   eyebrow: string;
   title: string;
@@ -452,6 +457,98 @@ export const SLA_DOC: LegalDocumentConfig = {
   ],
 };
 
+export const BILLING_POLICY_DOC: LegalDocumentConfig = {
+  id: 'billing',
+  route: '/billing-policy',
+  breadcrumbLabel: 'Billing Policy',
+  eyebrow: 'PAYMENTS & INVOICES',
+  title: 'Billing Policy',
+  effectiveLabel: 'Last Updated: December 2026',
+  summary:
+    'Clear rules covering payment methods, invoice cycles, renewals, grace periods, suspensions, upgrades, and chargebacks across all Hypebite hosting plans.',
+  notice:
+    'All invoices, active subscriptions, and payment records are managed securely through billing.hypebite.host. For billing assistance, email billing@hypebite.host or open a ticket in the billing portal.',
+  sections: [
+    {
+      id: 'payment-cycles',
+      number: '01',
+      title: 'Payment Methods & Billing Cycles',
+      paragraphs: [
+        'Hypebite plans are offered on prepaid billing cycles (hourly for the Minecraft Testing Lab, and monthly or multi-month cycles for Minecraft Hosting, Game Server Hosting, Discord Bot Hosting, and VPS Hosting).',
+        'Payments are processed through trusted payment gateways available on billing.hypebite.host. Hypebite never stores raw card numbers, UPI PINs, or sensitive payment credentials on its own servers.',
+      ],
+    },
+    {
+      id: 'invoices-renewals',
+      number: '02',
+      title: 'Invoices & Renewals',
+      paragraphs: [
+        'Renewal invoices are generated ahead of your service due date and sent to your registered billing email address. It is your responsibility to ensure invoices are paid on time if you wish to keep a service active.',
+        'If you no longer need a server or bot container, submit a cancellation request in billing.hypebite.host before the next renewal date to avoid further charges.',
+      ],
+    },
+    {
+      id: 'overdue-suspension',
+      number: '03',
+      title: 'Overdue Invoices, Suspension & Termination',
+      paragraphs: [
+        'To protect hardware capacity and keep pricing affordable, unpaid services follow a predictable suspension and termination schedule:',
+      ],
+      table: {
+        headers: ['Stage', 'Timing After Due Date', 'What Happens'],
+        rows: [
+          ['Active Grace', 'Day 0 – Day 1', 'Service remains online while reminder notice is sent'],
+          ['Suspended', 'After Grace Period', 'Server/instance is paused; files remain temporarily intact'],
+          ['Terminated', 'Extended Non-Payment', 'Instance and stored backups are permanently deleted'],
+        ],
+      },
+      callout:
+        'Always maintain your own off-site backups of critical worlds, databases, and bot code. Once a service is terminated for non-payment, deleted data cannot be recovered.',
+    },
+    {
+      id: 'upgrades-downgrades',
+      number: '04',
+      title: 'Plan Upgrades, Downgrades & Pricing Changes',
+      paragraphs: [
+        'You can upgrade RAM, CPU share, or tier resources through billing.hypebite.host at any time; upgrades are pro-rated for the remainder of your current billing cycle where supported.',
+        'Downgrades take effect on the next billing cycle or via support ticket after verifying disk and resource usage fit within the target plan. Any future price adjustments will be communicated before your next renewal invoice.',
+      ],
+    },
+    {
+      id: 'credits-refunds',
+      number: '05',
+      title: 'Account Credits & Refunds',
+      paragraphs: [
+        'Account credits issued from SLA claims, promotions, or approved billing adjustments have no cash value, are non-transferable, and apply exclusively toward Hypebite invoices.',
+        'For refund eligibility, non-refundable cases, and processing methods, please review our Refund Policy (/refund-policy) and Service Level Agreement (/sla).',
+      ],
+    },
+    {
+      id: 'chargebacks-fraud',
+      number: '06',
+      title: 'Chargebacks, Fraud & Disputes',
+      paragraphs: [
+        'If you spot an unexpected charge or billing error, please contact billing@hypebite.host or open a billing ticket first—our team resolves legitimate issues far faster than bank disputes.',
+      ],
+      bulletStyle: 'check',
+      bullets: [
+        'Unauthorized chargebacks or payment disputes result in immediate suspension of the associated service and account pending review.',
+        'Accounts verified to involve stolen payment instruments, false identity details, or abusive dispute behavior may be permanently terminated without refund.',
+        'Any legitimate dispute resolved in your favor will be reconciled directly with your payment provider.',
+      ],
+    },
+    {
+      id: 'taxes-contact',
+      number: '07',
+      title: 'Taxes & Billing Support',
+      paragraphs: [
+        'Applicable taxes, gateway charges, or currency conversion fees are displayed prior to completing checkout on billing.hypebite.host.',
+        'For invoice copies, GST/tax questions, or renewal help, email billing@hypebite.host with your invoice ID and registered account email.',
+      ],
+    },
+  ],
+};
+
 export const REFUND_POLICY_DOC: LegalDocumentConfig = {
   id: 'refund',
   route: '/refund-policy',
@@ -523,5 +620,6 @@ export const LEGAL_DOCUMENTS: LegalDocumentConfig[] = [
   TERMS_OF_SERVICE_DOC,
   PRIVACY_POLICY_DOC,
   SLA_DOC,
+  BILLING_POLICY_DOC,
   REFUND_POLICY_DOC,
 ];

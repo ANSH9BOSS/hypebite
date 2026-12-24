@@ -182,6 +182,30 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
     ogType: 'website',
     schemaName: 'Contact Hypebite',
   },
+  '/careers': {
+    canonicalPath: '/careers',
+    title: 'Join Our Team — Hypebite',
+    description:
+      'Apply to join Hypebite as a technical support specialist, Linux systems administrator, community moderator, or partnerships lead.',
+    twitterDescription:
+      'Explore open roles and apply to join the Hypebite team.',
+    ogImagePath: '/og-teams.png',
+    ogImageAlt: 'Join the Hypebite Team',
+    ogType: 'website',
+    schemaName: 'Hypebite Careers',
+  },
+  '/abuse': {
+    canonicalPath: '/abuse',
+    title: 'Report Abuse — Hypebite',
+    description:
+      'Report DDoS attacks, malware, phishing, copyright infringement, or Acceptable Use violations originating from Hypebite infrastructure.',
+    twitterDescription:
+      'Report abuse or policy violations directly to the Hypebite Trust & Safety desk.',
+    ogImagePath: '/og-contact.png',
+    ogImageAlt: 'Report Abuse to Hypebite',
+    ogType: 'website',
+    schemaName: 'Report Abuse',
+  },
   '/terms-of-service': {
     canonicalPath: '/terms-of-service',
     title: 'Terms of Service — Hypebite',
@@ -218,6 +242,18 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
     ogType: 'website',
     schemaName: 'Service Level Agreement',
   },
+  '/billing-policy': {
+    canonicalPath: '/billing-policy',
+    title: 'Billing Policy — Hypebite',
+    description:
+      'Learn about Hypebite payment methods, billing cycles, renewals, overdue suspensions, plan upgrades, credits, and chargebacks.',
+    twitterDescription:
+      'Hypebite Billing Policy: invoices, renewals, suspensions, and chargebacks.',
+    ogImagePath: '/og-image.png',
+    ogImageAlt: 'Hypebite Billing Policy',
+    ogType: 'website',
+    schemaName: 'Billing Policy',
+  },
   '/refund-policy': {
     canonicalPath: '/refund-policy',
     title: 'Refund Policy — Hypebite',
@@ -236,9 +272,13 @@ const PATH_ALIASES: Record<string, string> = {
   '/hosting/discord-bots': '/discord-bots',
   '/hosting/vps': '/vps',
   '/about-us': '/about',
+  '/report-abuse': '/abuse',
+  '/staff-application': '/careers',
+  '/join-our-team': '/careers',
   '/terms': '/terms-of-service',
   '/privacy': '/privacy-policy',
   '/service-level-agreement': '/sla',
+  '/billing': '/billing-policy',
   '/refunds': '/refund-policy',
 };
 

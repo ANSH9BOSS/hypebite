@@ -10,6 +10,7 @@ import {
   Activity,
   ArrowRight,
   Bot,
+  Briefcase,
   ChevronDown,
   Cpu,
   ExternalLink,
@@ -24,8 +25,10 @@ import {
   Menu,
   Monitor,
   MoreHorizontal,
+  Receipt,
   RotateCcw,
   Server,
+  ShieldAlert,
   ShieldCheck,
   Users,
   Wallet,
@@ -104,13 +107,20 @@ export function Header({
     normalizedPath === '/about-us' ||
     normalizedPath === '/ddos-protection' ||
     normalizedPath === '/teams' ||
+    normalizedPath === '/careers' ||
+    normalizedPath === '/staff-application' ||
+    normalizedPath === '/join-our-team' ||
     normalizedPath === '/contact' ||
+    normalizedPath === '/abuse' ||
+    normalizedPath === '/report-abuse' ||
     normalizedPath === '/terms' ||
     normalizedPath === '/terms-of-service' ||
     normalizedPath === '/privacy' ||
     normalizedPath === '/privacy-policy' ||
     normalizedPath === '/sla' ||
     normalizedPath === '/service-level-agreement' ||
+    normalizedPath === '/billing' ||
+    normalizedPath === '/billing-policy' ||
     normalizedPath === '/refunds' ||
     normalizedPath === '/refund-policy';
 
@@ -271,11 +281,29 @@ export function Header({
         active: normalizedPath === '/teams',
       },
       {
+        id: 'careers',
+        label: 'Join Our Team',
+        href: '/careers',
+        icon: Briefcase,
+        active:
+          normalizedPath === '/careers' ||
+          normalizedPath === '/staff-application' ||
+          normalizedPath === '/join-our-team',
+      },
+      {
         id: 'contact',
         label: 'Contact',
         href: '/contact',
         icon: Mail,
         active: normalizedPath === '/contact',
+      },
+      {
+        id: 'abuse',
+        label: 'Report Abuse',
+        href: '/abuse',
+        icon: ShieldAlert,
+        active:
+          normalizedPath === '/abuse' || normalizedPath === '/report-abuse',
       },
       {
         id: 'terms-of-service',
@@ -301,6 +329,14 @@ export function Header({
         active:
           normalizedPath === '/sla' ||
           normalizedPath === '/service-level-agreement',
+      },
+      {
+        id: 'billing-policy',
+        label: 'Billing Policy',
+        href: '/billing-policy',
+        icon: Receipt,
+        active:
+          normalizedPath === '/billing' || normalizedPath === '/billing-policy',
       },
       {
         id: 'refund-policy',

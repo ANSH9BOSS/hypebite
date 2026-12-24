@@ -12,6 +12,7 @@ import {
   Lock,
   Mail,
   MessageSquare,
+  Receipt,
   RotateCcw,
   ShieldCheck,
   User,
@@ -19,6 +20,7 @@ import {
 import { motion } from 'motion/react';
 import { HYPEBITE_BILLING_URL, HYPEBITE_STATUS_URL } from '../../config/contact';
 import {
+  BILLING_POLICY_DOC,
   LEGAL_DOCUMENTS,
   PRIVACY_POLICY_DOC,
   REFUND_POLICY_DOC,
@@ -48,6 +50,7 @@ const DOC_ICONS: Record<LegalDocId, typeof FileText> = {
   terms: FileText,
   privacy: Lock,
   sla: Gauge,
+  billing: Receipt,
   refund: RotateCcw,
 };
 
@@ -522,6 +525,10 @@ export function PrivacyPolicyPage(props: LegalPageProps) {
 
 export function SlaPage(props: LegalPageProps) {
   return <LegalDocumentView doc={SLA_DOC} {...props} />;
+}
+
+export function BillingPolicyPage(props: LegalPageProps) {
+  return <LegalDocumentView doc={BILLING_POLICY_DOC} {...props} />;
 }
 
 export function RefundPolicyPage(props: LegalPageProps) {

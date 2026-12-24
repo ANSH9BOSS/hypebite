@@ -71,6 +71,7 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
     links: [
       { id: 'about', label: 'About Us', kind: 'route', href: '/about' },
       { id: 'teams', label: 'Our Team', kind: 'route', href: '/teams' },
+      { id: 'careers', label: 'Join Our Team', kind: 'route', href: '/careers' },
       { id: 'contact', label: 'Contact Us', kind: 'route', href: '/contact' },
       {
         id: 'discord-support',
@@ -228,10 +229,22 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
         href: '/sla',
       },
       {
+        id: 'billing-policy',
+        label: 'Billing Policy',
+        kind: 'route',
+        href: '/billing-policy',
+      },
+      {
         id: 'refund-policy',
         label: 'Refund Policy',
         kind: 'route',
         href: '/refund-policy',
+      },
+      {
+        id: 'report-abuse',
+        label: 'Report Abuse',
+        kind: 'route',
+        href: '/abuse',
       },
     ],
   },
