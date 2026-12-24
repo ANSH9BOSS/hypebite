@@ -27,7 +27,7 @@ import {
   type MinecraftTierId,
   type PlanetaryPlanId,
 } from './config/minecraftHosting';
-import { getSeoForPath } from './config/seo';
+import { buildJsonLd, getSeoForPath } from './config/seo';
 import { HOSTING_SERVICES } from './config/services';
 import {
   isGameHostingPath,
@@ -288,6 +288,7 @@ function HypebiteRouter() {
     upsertMeta('name', 'description', seo.description);
     upsertMeta('name', 'robots', seo.robots);
     upsertMeta('property', 'og:type', seo.ogType);
+    upsertMeta('property', 'og:locale', seo.ogLocale);
     upsertMeta('property', 'og:site_name', seo.siteName);
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);
@@ -307,6 +308,22 @@ function HypebiteRouter() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', seo.canonicalUrl);
+
+    let jsonLdScript = document.querySelector<HTMLScriptElement>(
+      'script[type="application/ld+json"]#hypebite-jsonld'
+    );
+    if (!jsonLdScript) {
+      jsonLdScript = document.querySelector<HTMLScriptElement>(
+        'script[type="application/ld+json"]'
+      );
+    }
+    if (!jsonLdScript) {
+      jsonLdScript = document.createElement('script');
+      jsonLdScript.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(jsonLdScript);
+    }
+    jsonLdScript.id = 'hypebite-jsonld';
+    jsonLdScript.textContent = buildJsonLd(seo);
   }, [pathname]);
 
   const navigate = useCallback(
