@@ -39,6 +39,7 @@ export interface FooterNavLink {
 export interface FooterNavGroup {
   id: string;
   heading: string;
+  row: 'primary' | 'secondary';
   links: FooterNavLink[];
 }
 
@@ -48,7 +49,9 @@ export const FOOTER_BRAND = {
   logoAlt: 'Hypebite logo',
   description:
     'Powering your games, bots and digital projects with hosting built around your needs.',
-  closingStatement: 'Built for your next adventure.',
+  tagline: 'Power Meets Performance',
+  locations: 'Delhi • Mumbai • Noida',
+  closingStatement: 'Premium Performance • Reliable Infrastructure • 24/7 Support',
 } as const;
 
 export const FOOTER_SOCIAL_LINKS: FooterSocialLink[] = [
@@ -62,59 +65,23 @@ export const FOOTER_SOCIAL_LINKS: FooterSocialLink[] = [
 
 export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
   {
-    id: 'game-hosting',
-    heading: 'Game Hosting',
+    id: 'company',
+    heading: 'Company',
+    row: 'primary',
     links: [
+      { id: 'teams', label: 'Our Team', kind: 'route', href: '/teams' },
+      { id: 'contact', label: 'Contact Us', kind: 'route', href: '/contact' },
       {
-        id: 'minecraft-hosting',
-        label: 'Minecraft Hosting',
-        kind: 'service',
-        serviceId: 'minecraft',
-        href: '/minecraft/budget',
-      },
-    ],
-  },
-  {
-    id: 'cloud-hosting',
-    heading: 'Cloud Hosting',
-    links: [
-      {
-        id: 'discord-bot-hosting',
-        label: 'Discord Bot Hosting',
-        kind: 'service',
-        serviceId: 'discord-bot',
-        href: '/discord-bots',
-      },
-      {
-        id: 'vps-hosting',
-        label: 'VPS Hosting',
-        kind: 'service',
-        serviceId: 'vps',
-        href: '/vps',
+        id: 'discord-support',
+        label: 'Discord Support',
+        kind: 'external',
+        href: HYPEBITE_DISCORD_INVITE_URL,
       },
       {
         id: 'ddos-protection',
         label: 'DDoS Protection',
         kind: 'route',
         href: '/ddos-protection',
-      },
-    ],
-  },
-  {
-    id: 'company',
-    heading: 'Company',
-    links: [
-      {
-        id: 'teams',
-        label: 'Teams',
-        kind: 'route',
-        href: '/teams',
-      },
-      {
-        id: 'contact',
-        label: 'Contact',
-        kind: 'route',
-        href: '/contact',
       },
       {
         id: 'general-mail',
@@ -125,32 +92,76 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
     ],
   },
   {
-    id: 'for-clients',
-    heading: 'For Clients',
+    id: 'game-hosting',
+    heading: 'Game Hosting',
+    row: 'primary',
     links: [
       {
-        id: 'control-panel',
-        label: 'Control Panel',
-        kind: 'external',
-        href: HYPEBITE_PANEL_URL,
+        id: 'minecraft-hosting',
+        label: 'Minecraft Server Hosting',
+        kind: 'service',
+        serviceId: 'minecraft',
+        href: '/minecraft/budget',
+      },
+      { id: 'hytale', label: 'Hytale Hosting', kind: 'route', href: '/games/hytale' },
+      { id: 'rust', label: 'Rust Hosting', kind: 'route', href: '/games/rust' },
+      { id: 'palworld', label: 'Palworld Hosting', kind: 'route', href: '/games/palworld' },
+      { id: 'fivem', label: 'GTA V / FiveM', kind: 'route', href: '/games/fivem' },
+      { id: 'ark', label: 'ARK: Survival Evolved', kind: 'route', href: '/games/ark' },
+      { id: 'valheim', label: 'Valheim Hosting', kind: 'route', href: '/games/valheim' },
+      { id: 'terraria', label: 'Terraria Hosting', kind: 'route', href: '/games/terraria' },
+      { id: 'all-games', label: 'All Game Servers', kind: 'route', href: '/games' },
+    ],
+  },
+  {
+    id: 'cloud-hosting',
+    heading: 'Cloud & Bots',
+    row: 'primary',
+    links: [
+      {
+        id: 'vps-hosting',
+        label: 'VPS Hosting',
+        kind: 'service',
+        serviceId: 'vps',
+        href: '/vps',
       },
       {
-        id: 'billing',
-        label: 'Billing',
-        kind: 'external',
-        href: HYPEBITE_BILLING_URL,
+        id: 'discord-bot-hosting',
+        label: 'Discord Bot',
+        kind: 'service',
+        serviceId: 'discord-bot',
+        href: '/discord-bots',
+      },
+      {
+        id: 'minecraft-testing',
+        label: 'Hourly Testing Lab',
+        kind: 'route',
+        href: '/minecraft/testing',
+      },
+      {
+        id: 'plan-picker',
+        label: 'Minecraft Plan Picker',
+        kind: 'section',
+        href: '#plan-picker',
       },
     ],
   },
   {
-    id: 'support',
-    heading: 'Support',
+    id: 'resources',
+    heading: 'Resources',
+    row: 'primary',
     links: [
       {
-        id: 'help-center',
-        label: 'Help Center',
-        kind: 'section',
-        href: '#faq',
+        id: 'control-panel',
+        label: 'Game Panel',
+        kind: 'external',
+        href: HYPEBITE_PANEL_URL,
+      },
+      {
+        id: 'billing-portal',
+        label: 'Billing Area',
+        kind: 'external',
+        href: HYPEBITE_BILLING_URL,
       },
       {
         id: 'status-page',
@@ -159,34 +170,55 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
         href: HYPEBITE_STATUS_URL,
       },
       {
+        id: 'faq',
+        label: 'FAQ',
+        kind: 'section',
+        href: '#faq',
+      },
+      {
+        id: 'why-hypebite',
+        label: 'Why Hypebite?',
+        kind: 'section',
+        href: '#why-hypebite',
+      },
+    ],
+  },
+  {
+    id: 'customers',
+    heading: 'Customers',
+    row: 'secondary',
+    links: [
+      {
+        id: 'my-account',
+        label: 'My Account',
+        kind: 'external',
+        href: HYPEBITE_BILLING_URL,
+      },
+      { id: 'customer-contact', label: 'Contact Us', kind: 'route', href: '/contact' },
+      {
         id: 'support-mail',
         label: HYPEBITE_SUPPORT_EMAIL,
         kind: 'external',
         href: `mailto:${HYPEBITE_SUPPORT_EMAIL}`,
-      },
-      {
-        id: 'discord-community',
-        label: 'Discord Community',
-        kind: 'external',
-        href: HYPEBITE_DISCORD_INVITE_URL,
       },
     ],
   },
   {
     id: 'legal',
     heading: 'Legal',
+    row: 'secondary',
     links: [
-      {
-        id: 'terms-of-service',
-        label: 'Terms of Service',
-        kind: 'route',
-        href: '/terms-of-service',
-      },
       {
         id: 'privacy-policy',
         label: 'Privacy Policy',
         kind: 'route',
         href: '/privacy-policy',
+      },
+      {
+        id: 'terms-of-service',
+        label: 'Terms of Service (TOS)',
+        kind: 'route',
+        href: '/terms-of-service',
       },
       {
         id: 'refund-policy',

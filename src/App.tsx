@@ -30,6 +30,10 @@ import {
 import { getSeoForPath } from './config/seo';
 import { HOSTING_SERVICES } from './config/services';
 import {
+  isGameHostingPath,
+  parseGameSlugFromPath,
+} from './config/games';
+import {
   isVpsHostingPath,
   parseVpsCategoryIndex,
 } from './config/vpsHosting';
@@ -78,6 +82,11 @@ const RefundPolicyPage = lazy(() =>
 const VPSHostingPage = lazy(() =>
   import('./components/vps/VPSHostingPage').then((m) => ({
     default: m.VPSHostingPage,
+  }))
+);
+const GameHostingPage = lazy(() =>
+  import('./components/games/GameHostingPage').then((m) => ({
+    default: m.GameHostingPage,
   }))
 );
 
@@ -183,6 +192,8 @@ function HypebiteRouter() {
   const activeMinecraftTier = getMinecraftTierFromPath(pathname);
   const isDiscordBotRoute = isDiscordBotHostingPath(pathname);
   const isVpsRoute = isVpsHostingPath(pathname);
+  const isGamesRoute = isGameHostingPath(pathname);
+  const activeGameSlug = parseGameSlugFromPath(pathname);
   const isDdosRoute = pathname === '/ddos-protection';
   const isTeamsRoute = pathname === '/teams';
   const isContactRoute = pathname === '/contact';
@@ -413,6 +424,18 @@ function HypebiteRouter() {
           currentPath={pathname}
           activeIndex={vpsActiveIndex}
           onActiveIndexChange={setVpsActiveIndex}
+          onNavigate={navigate}
+        />
+      </Suspense>
+    );
+  }
+
+  if (isGamesRoute) {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <GameHostingPage
+          slug={activeGameSlug}
+          currentPath={pathname}
           onNavigate={navigate}
         />
       </Suspense>

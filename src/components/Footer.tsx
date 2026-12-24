@@ -8,7 +8,6 @@ import {
   type FooterSocialPlatform,
 } from '../config/footer';
 import { useTheme } from '../context/ThemeContext';
-import HalftoneWordmarkFooter from './ui/halftone-wordmark-footer';
 
 export interface FooterProps {
   reducedMotion: boolean;
@@ -19,6 +18,29 @@ export interface FooterProps {
 }
 
 const FADE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const STAR_DOTS: Array<{ left: string; top: string; size: number; opacity: number }> = [
+  { left: '4%', top: '18%', size: 2, opacity: 0.45 },
+  { left: '9%', top: '62%', size: 3, opacity: 0.32 },
+  { left: '14%', top: '34%', size: 1.5, opacity: 0.5 },
+  { left: '21%', top: '80%', size: 2, opacity: 0.28 },
+  { left: '27%', top: '22%', size: 2, opacity: 0.4 },
+  { left: '34%', top: '52%', size: 2.5, opacity: 0.38 },
+  { left: '41%', top: '14%', size: 1.5, opacity: 0.5 },
+  { left: '48%', top: '68%', size: 2, opacity: 0.34 },
+  { left: '55%', top: '28%', size: 2, opacity: 0.45 },
+  { left: '62%', top: '76%', size: 2.5, opacity: 0.3 },
+  { left: '68%', top: '16%', size: 1.5, opacity: 0.48 },
+  { left: '74%', top: '44%', size: 2, opacity: 0.4 },
+  { left: '81%', top: '66%', size: 3, opacity: 0.28 },
+  { left: '87%', top: '24%', size: 2, opacity: 0.45 },
+  { left: '93%', top: '56%', size: 1.5, opacity: 0.42 },
+  { left: '96%', top: '82%', size: 2.5, opacity: 0.3 },
+  { left: '18%', top: '10%', size: 1.5, opacity: 0.36 },
+  { left: '44%', top: '40%', size: 3, opacity: 0.24 },
+  { left: '78%', top: '84%', size: 1.5, opacity: 0.36 },
+  { left: '60%', top: '50%', size: 2, opacity: 0.3 },
+];
 
 function SocialIcon({ platform }: { platform: FooterSocialPlatform }) {
   switch (platform) {
@@ -68,9 +90,10 @@ export function Footer({
   onNavigateSection,
   onNavigate,
 }: FooterProps) {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
+  const { isLight } = useTheme();
   const navGroups = getActiveFooterNavGroups();
+  const primaryGroups = navGroups.filter((g) => g.row === 'primary');
+  const secondaryGroups = navGroups.filter((g) => g.row === 'secondary');
   const socialLinks = getActiveSocialLinks();
   const currentYear = new Date().getFullYear();
 
@@ -112,83 +135,217 @@ export function Footer({
         });
       } else if (onNavigateSection) {
         onNavigateSection(link.href);
+      } else if (onNavigate) {
+        onNavigate(`/${link.href}`);
       }
     }
   };
 
+  const renderLinkItem = (link: FooterNavLink) => {
+    const linkClass = `accent-focus-ring inline-flex min-h-[28px] items-center rounded text-[14px] font-normal transition-colors duration-150 ${
+      isLight
+        ? 'text-[#52525b] hover:text-[#090909]'
+        : 'text-[#a1a1aa] hover:text-white'
+    }`;
+
+    if (link.kind === 'external' && link.href) {
+      return (
+        <a
+          href={link.href}
+          target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+          rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+          className={linkClass}
+        >
+          {link.label}
+        </a>
+      );
+    }
+
+    if (link.kind === 'route' && link.href) {
+      return (
+        <a
+          href={link.href}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            handleNavClick(link);
+          }}
+          className={linkClass}
+        >
+          {link.label}
+        </a>
+      );
+    }
+
+    if (link.kind === 'section' && link.href) {
+      return (
+        <a
+          href={link.href}
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick(link);
+          }}
+          className={linkClass}
+        >
+          {link.label}
+        </a>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={() => handleNavClick(link)}
+        className={`${linkClass} cursor-pointer text-left`}
+      >
+        {link.label}
+      </button>
+    );
+  };
+
   return (
-    <HalftoneWordmarkFooter
-      wordmark="hypebite"
-      height="620px"
-      dotGap={6}
-      radius={80}
-      crop={0.22}
-      grain={0.45}
-      interactive={!reducedMotion}
-      fontFamily='"Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif'
-      monoFamily='"JetBrains Mono", ui-monospace, monospace'
-      palette={
+    <footer
+      className={`relative z-20 overflow-hidden border-t transition-colors duration-300 ${
         isLight
-          ? { background: '#f5f6f8', ink: '#14171f', warm: '#059669' }
-          : { background: '#090a0d', ink: '#e8ecf2', warm: '#34d399' }
-      }
-      className="z-20 border-t border-[var(--border-color)]"
+          ? 'border-[#e4e4e7] bg-[#fafafa] text-[#090909]'
+          : 'border-white/[0.08] bg-[#07070c] text-white'
+      }`}
     >
+      {/* Subtle starfield ambiance in Dark Mode matching reference screenshot */}
+      {!isLight && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(60% 50% at 50% 0%, rgba(120, 119, 198, 0.08) 0%, transparent 100%)',
+            }}
+          />
+          {STAR_DOTS.map((star, idx) => (
+            <span
+              key={idx}
+              className="absolute rounded-full bg-white"
+              style={{
+                left: star.left,
+                top: star.top,
+                width: `${star.size}px`,
+                height: `${star.size}px`,
+                opacity: star.opacity,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
       <motion.div
         initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
+        viewport={{ once: true, amount: 0.1 }}
         transition={{
-          duration: reducedMotion ? 0.15 : 0.45,
+          duration: reducedMotion ? 0.15 : 0.42,
           ease: FADE_EASE,
         }}
-        className="mx-auto max-w-7xl px-5 pb-40 pt-16 sm:px-8 sm:pb-48 lg:px-12 lg:pb-56 lg:pt-20"
+        className="relative mx-auto max-w-6xl px-5 pb-10 pt-16 sm:px-8 lg:px-10 lg:pb-12 lg:pt-20"
       >
-        <div className="mb-10 lg:mb-12">
-          <button
-            type="button"
-            onClick={handleScrollToTop}
-            className="accent-focus-ring group inline-flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-md py-1.5 pr-2 text-[14.5px] font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--text-primary)]"
-          >
-            <ArrowUp
-              className={`h-4 w-4 text-[var(--text-muted)] transition-all duration-200 group-hover:text-[var(--text-primary)] ${
-                reducedMotion ? '' : 'group-hover:-translate-y-0.5'
-              }`}
-              aria-hidden="true"
-            />
-            <span>Go to top</span>
-          </button>
-        </div>
+        <nav aria-label="Footer navigation">
+          {/* Primary 4-column row matching screenshot */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-4 lg:gap-x-12">
+            {primaryGroups.map((group) => (
+              <div key={group.id}>
+                <h2
+                  className={`font-display text-[14.5px] font-bold tracking-tight ${
+                    isLight ? 'text-[#090909]' : 'text-white'
+                  }`}
+                >
+                  {group.heading}
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {group.links.map((link) => (
+                    <li key={link.id}>{renderLinkItem(link)}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
-        <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-x-16">
-          <div className="max-w-sm">
+          {/* Secondary 2-column row aligned under columns 1 & 2 */}
+          {secondaryGroups.length > 0 && (
+            <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-4 lg:gap-x-12">
+              {secondaryGroups.map((group) => (
+                <div key={group.id}>
+                  <h2
+                    className={`font-display text-[14.5px] font-bold tracking-tight ${
+                      isLight ? 'text-[#090909]' : 'text-white'
+                    }`}
+                  >
+                    {group.heading}
+                  </h2>
+                  <ul className="mt-4 space-y-2.5">
+                    {group.links.map((link) => (
+                      <li key={link.id}>{renderLinkItem(link)}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </nav>
+
+        {/* Bottom brand / metadata / back-to-top bar */}
+        <div
+          className={`mt-16 flex flex-col gap-5 border-t pt-7 sm:flex-row sm:items-center sm:justify-between ${
+            isLight ? 'border-[#e4e4e7]' : 'border-white/[0.08]'
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <a
               href="#top"
               onClick={(e) => {
                 e.preventDefault();
                 handleScrollToTop();
               }}
-              className="accent-focus-ring inline-flex items-center gap-3.5 rounded-md py-1"
+              className="accent-focus-ring inline-flex items-center gap-2.5 rounded-md"
               aria-label="Hypebite home"
             >
               <img
                 src={FOOTER_BRAND.logoSrc}
                 alt={FOOTER_BRAND.logoAlt}
-                width={44}
-                height={43}
+                width={26}
+                height={25}
                 loading="lazy"
                 decoding="async"
-                className="h-11 w-auto shrink-0 select-none object-contain"
+                className="h-6 w-auto shrink-0 select-none object-contain"
               />
-              <span className="font-display text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+              <span className="font-display text-[15px] font-extrabold tracking-tight">
                 {FOOTER_BRAND.name}
               </span>
             </a>
 
+            <span
+              className={`text-[13px] ${
+                isLight ? 'text-[#71717a]' : 'text-[#71717a]'
+              }`}
+            >
+              &copy; {currentYear} Hypebite. All rights reserved.
+            </span>
+
+            <span
+              className={`hidden text-[13px] sm:inline ${
+                isLight ? 'text-[#71717a]' : 'text-[#71717a]'
+              }`}
+            >
+              {FOOTER_BRAND.locations}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-4">
             {socialLinks.length > 0 && (
               <div
                 aria-label="Hypebite social channels"
-                className="mt-6 flex flex-wrap items-center gap-3"
+                className="flex items-center gap-1.5"
               >
                 {socialLinks.map((social) => (
                   <a
@@ -197,8 +354,10 @@ export function Footer({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className={`accent-focus-ring inline-flex h-10 w-10 items-center justify-center rounded-md text-[var(--text-secondary)] transition-all duration-200 hover:text-[var(--text-primary)] ${
-                      reducedMotion ? '' : 'hover:-translate-y-0.5'
+                    className={`accent-focus-ring inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
+                      isLight
+                        ? 'text-[#52525b] hover:text-[#090909]'
+                        : 'text-[#a1a1aa] hover:text-white'
                     }`}
                   >
                     <SocialIcon platform={social.id} />
@@ -207,97 +366,26 @@ export function Footer({
               </div>
             )}
 
-            <p className="mt-5 text-[14.5px] leading-[1.68] text-[var(--text-secondary)]">
-              {FOOTER_BRAND.description}
-            </p>
-          </div>
-
-          {navGroups.length > 0 && (
-            <nav
-              aria-label="Footer navigation"
-              className="grid grid-cols-1 gap-x-10 gap-y-11 min-[420px]:grid-cols-2 md:grid-cols-3"
+            <button
+              type="button"
+              onClick={handleScrollToTop}
+              className={`accent-focus-ring group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                isLight
+                  ? 'text-[#52525b] hover:bg-[#e4e4e7]/60 hover:text-[#090909]'
+                  : 'text-[#a1a1aa] hover:bg-white/[0.06] hover:text-white'
+              }`}
             >
-              {navGroups.map((group) => (
-                <div key={group.id}>
-                  <h2 className="font-display text-[17px] font-semibold tracking-tight text-[var(--text-primary)]">
-                    {group.heading}
-                  </h2>
-
-                  <ul className="mt-4 space-y-2.5">
-                    {group.links.map((link) => (
-                      <li key={link.id}>
-                        {link.kind === 'external' && link.href ? (
-                          <a
-                            href={link.href}
-                            target={
-                              link.href.startsWith('mailto:')
-                                ? undefined
-                                : '_blank'
-                            }
-                            rel={
-                              link.href.startsWith('mailto:')
-                                ? undefined
-                                : 'noopener noreferrer'
-                            }
-                            className="accent-focus-ring inline-flex min-h-[32px] items-center rounded text-[15px] font-normal text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--text-primary)]"
-                          >
-                            {link.label}
-                          </a>
-                        ) : link.kind === 'route' && link.href ? (
-                          <a
-                            href={link.href}
-                            onClick={(e) => {
-                              if (
-                                e.metaKey ||
-                                e.ctrlKey ||
-                                e.shiftKey ||
-                                e.altKey
-                              ) {
-                                return;
-                              }
-                              e.preventDefault();
-                              handleNavClick(link);
-                            }}
-                            className="accent-focus-ring inline-flex min-h-[32px] items-center rounded text-[15px] font-normal text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--text-primary)]"
-                          >
-                            {link.label}
-                          </a>
-                        ) : link.kind === 'section' && link.href ? (
-                          <a
-                            href={link.href}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handleNavClick(link);
-                            }}
-                            className="accent-focus-ring inline-flex min-h-[32px] items-center rounded text-[15px] font-normal text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--text-primary)]"
-                          >
-                            {link.label}
-                          </a>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => handleNavClick(link)}
-                            className="accent-focus-ring inline-flex min-h-[32px] cursor-pointer items-center rounded text-left text-[15px] font-normal text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--text-primary)]"
-                          >
-                            {link.label}
-                          </button>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-          )}
-        </div>
-
-        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-color)] pt-7 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center lg:mt-16">
-          <p>&copy; {currentYear} Hypebite. All rights reserved.</p>
-          <p className="text-[var(--text-secondary)]">
-            {FOOTER_BRAND.closingStatement}
-          </p>
+              <ArrowUp
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                  reducedMotion ? '' : 'group-hover:-translate-y-0.5'
+                }`}
+                aria-hidden="true"
+              />
+              <span>Top</span>
+            </button>
+          </div>
         </div>
       </motion.div>
-    </HalftoneWordmarkFooter>
+    </footer>
   );
 }

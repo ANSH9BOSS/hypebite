@@ -1,4 +1,6 @@
 
+import { getGameBySlug, getGameStartingPrice, parseGameSlugFromPath } from './games';
+
 export const SITE_ORIGIN = 'https://hypebite.host';
 export const SITE_NAME = 'Hypebite';
 export const OG_IMAGE_WIDTH = 1200;
@@ -120,6 +122,18 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
     ogType: 'website',
     schemaName: 'VPS Hosting',
   },
+  '/games': {
+    canonicalPath: '/games',
+    title: 'Game Server Hosting — Hypebite',
+    description:
+      'Host Hytale, Rust, Palworld, Terraria, GTA V / FiveM, ARK, Project Zomboid, Valheim, V Rising, Enshrouded, Satisfactory, and more in Delhi, Mumbai, and Noida.',
+    twitterDescription:
+      'Low-latency NVMe game server hosting in India for 15+ games on Hypebite.',
+    ogImagePath: '/og-image.png',
+    ogImageAlt: 'Hypebite Game Server Hosting',
+    ogType: 'website',
+    schemaName: 'Game Server Hosting',
+  },
   '/ddos-protection': {
     canonicalPath: '/ddos-protection',
     title: 'DDoS Protection — Hypebite',
@@ -211,7 +225,28 @@ export function normalizeSeoPath(rawPathname: string): string {
 
 export function getSeoForPath(rawPathname: string): ResolvedPageSeo {
   const normalized = normalizeSeoPath(rawPathname);
-  const entry = ROUTE_SEO_ENTRIES[normalized] ?? HOMEPAGE_SEO;
+  let entry = ROUTE_SEO_ENTRIES[normalized];
+
+  if (!entry) {
+    const gameSlug = parseGameSlugFromPath(normalized);
+    const game = gameSlug ? getGameBySlug(gameSlug) : undefined;
+    if (game) {
+      const startPrice = getGameStartingPrice(game);
+      entry = {
+        canonicalPath: `/games/${game.slug}`,
+        title: `${game.name} Server Hosting — Hypebite`,
+        description: `Launch low-latency ${game.name} server hosting in Delhi, Mumbai, and Noida starting at ₹${startPrice}/month with DDoS protection and 5x cloud backups.`,
+        twitterDescription: `${game.name} server hosting in India starting at ₹${startPrice}/mo on Hypebite.`,
+        ogImagePath: '/og-image.png',
+        ogImageAlt: `Hypebite ${game.name} Server Hosting`,
+        ogType: 'website',
+        schemaName: `${game.name} Server Hosting`,
+      };
+    } else {
+      entry = HOMEPAGE_SEO;
+    }
+  }
+
   const canonicalUrl =
     entry.canonicalPath === '/'
       ? `${SITE_ORIGIN}/`

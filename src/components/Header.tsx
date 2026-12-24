@@ -14,6 +14,7 @@ import {
   Cpu,
   ExternalLink,
   FileText,
+  Gamepad2,
   Home,
   LayoutDashboard,
   Lock,
@@ -36,6 +37,7 @@ import {
   HYPEBITE_STATUS_URL,
 } from '../config/contact';
 import { DISCORD_BOT_PLANS } from '../config/discordBotPlans';
+import { GAMES_CATALOG } from '../config/games';
 import { MINECRAFT_PLANS } from '../config/minecraftPlans';
 import { VPS_PLANS } from '../config/vpsPlans';
 import { useTheme } from '../context/ThemeContext';
@@ -51,7 +53,7 @@ export interface HeaderProps {
   onOpenActionModal: () => void;
 }
 
-type DropdownId = 'minecraft' | 'discord-bot' | 'vps' | 'more' | 'panels';
+type DropdownId = 'minecraft' | 'games' | 'discord-bot' | 'vps' | 'more' | 'panels';
 
 interface DropdownOption {
   id: string;
@@ -87,6 +89,8 @@ export function Header({
   const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
   const isHomePage = normalizedPath === '/';
   const isMinecraftRoute = normalizedPath.startsWith('/minecraft');
+  const isGamesRoute =
+    normalizedPath === '/games' || normalizedPath.startsWith('/games/');
   const isDiscordRoute =
     normalizedPath.startsWith('/discord-bots') ||
     normalizedPath.startsWith('/hosting/discord-bots');
@@ -208,6 +212,22 @@ export function Header({
       serviceId: 'minecraft',
       active: normalizedPath === plan.futureRoute,
     })),
+    games: [
+      {
+        id: 'games-all',
+        label: 'All Game Servers',
+        href: '/games',
+        icon: Gamepad2,
+        active: normalizedPath === '/games',
+      },
+      ...GAMES_CATALOG.map((game) => ({
+        id: `game-${game.slug}`,
+        label: game.shortName,
+        href: `/games/${game.slug}`,
+        icon: Gamepad2,
+        active: normalizedPath === `/games/${game.slug}`,
+      })),
+    ],
     'discord-bot': DISCORD_BOT_PLANS.map((plan) => ({
       id: `bot-${plan.id}`,
       label: `${plan.name} Plan`,
@@ -305,6 +325,12 @@ export function Header({
       label: 'Minecraft',
       icon: Server,
       isActive: isMinecraftRoute,
+    },
+    {
+      id: 'games',
+      label: 'Games',
+      icon: Gamepad2,
+      isActive: isGamesRoute,
     },
     {
       id: 'discord-bot',
@@ -442,7 +468,7 @@ export function Header({
                 }
               }}
               aria-current={isHomePage ? 'page' : undefined}
-              className={`accent-focus-ring relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-200 xl:px-3 xl:text-[13px] ${
+              className={`accent-focus-ring relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 text-[12.5px] font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-200 xl:gap-1.5 xl:px-2.5 xl:text-[13px] ${
                 isHomePage ? '' : idleItemClass
               }`}
             >
@@ -510,7 +536,7 @@ export function Header({
                       );
                     }}
                     onKeyDown={(e) => handleTriggerKeyDown(e, trigger.id)}
-                    className={`accent-focus-ring relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12.5px] font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-200 xl:gap-1.5 xl:px-3 xl:text-[13px] ${
+                    className={`accent-focus-ring relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 text-[12.5px] font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-200 xl:gap-1.5 xl:px-2.5 xl:text-[13px] ${
                       isHighlighted
                         ? ''
                         : isOpen
@@ -593,7 +619,11 @@ export function Header({
                           duration: isReducedMotion ? 0.1 : 0.18,
                           ease: DROPDOWN_EASE,
                         }}
-                        className={`absolute left-0 top-full z-50 mt-3 min-w-[218px] rounded-2xl border p-1.5 backdrop-blur-xl ${dropdownPanelClass}`}
+                        className={`absolute left-0 top-full z-50 mt-3 rounded-2xl border p-1.5 backdrop-blur-xl ${
+                          trigger.id === 'games'
+                            ? 'grid min-w-[380px] max-h-[420px] grid-cols-2 gap-0.5 overflow-y-auto'
+                            : 'min-w-[218px]'
+                        } ${dropdownPanelClass}`}
                       >
                         {items.map((item) => {
                           const ItemIcon = item.icon;
