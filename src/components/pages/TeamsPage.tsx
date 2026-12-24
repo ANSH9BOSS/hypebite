@@ -259,7 +259,7 @@ export function TeamsPage({ currentPath, onNavigate }: TeamsPageProps) {
             </motion.p>
           </div>
 
-          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          <div className="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
             {LEADERSHIP_TEAM.map((member, index) => (
               <LeadershipCard
                 key={member.id}

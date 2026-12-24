@@ -311,7 +311,7 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
     canonicalPath: '/teams',
     title: 'Our Team — Hypebite Founders & Leadership',
     description:
-      'Meet the people behind Hypebite hosting: Founders Sagar and Pratham Singla, and Co-Founder Rengoku.',
+      'Meet the people behind Hypebite hosting: Founders Sagar and Pratham Singla.',
     twitterDescription:
       'Meet the leadership team behind Hypebite hosting.',
     ogImagePath: '/og-teams.png',
