@@ -115,33 +115,45 @@ function LeadershipCard({
           />
         )}
 
-        <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-[var(--border-color)] bg-[var(--bg-elevated)] font-display text-2xl font-extrabold tracking-tight text-[var(--text-primary)] shadow-sm transition-transform duration-300 group-hover:scale-105">
-          {member.initials}
+        <div className="relative z-10 h-28 w-28 overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-elevated)] shadow-md sm:h-32 sm:w-32">
+          {member.avatarSrc ? (
+            <img
+              src={member.avatarSrc}
+              alt={`${member.name} — ${member.role}`}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+              {member.initials}
+            </div>
+          )}
         </div>
 
         <h2 className="font-display relative z-10 mt-6 text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
           {member.name}
         </h2>
 
-        <p className="relative z-10 mt-1.5 text-sm font-medium text-[var(--text-secondary)]">
+        <span className="relative z-10 mt-2 inline-flex items-center rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
           {member.role}
-        </p>
+        </span>
 
         {activeMailbox && (
-          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="relative z-10 mt-6 flex w-full flex-col items-center gap-2">
             <a
               href={`mailto:${activeMailbox.address}`}
-              className="accent-focus-ring inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-text)]"
+              className="accent-focus-ring inline-flex min-h-[38px] max-w-full items-center gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-text)] sm:text-xs"
             >
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{activeMailbox.address}</span>
+              <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{activeMailbox.address}</span>
             </a>
 
             <button
               type="button"
               onClick={handleCopy}
               aria-label={`Copy ${activeMailbox.address}`}
-              className="accent-focus-ring inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+              className="accent-focus-ring inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
             >
               {copied ? (
                 <>
@@ -247,7 +259,7 @@ export function TeamsPage({ currentPath, onNavigate }: TeamsPageProps) {
             </motion.p>
           </div>
 
-          <div className="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
             {LEADERSHIP_TEAM.map((member, index) => (
               <LeadershipCard
                 key={member.id}

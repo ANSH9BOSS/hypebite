@@ -240,7 +240,8 @@ export function AboutPage({ currentPath, onNavigate }: AboutPageProps) {
                   <span>Leadership</span>
                 </h2>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Led by {LEADERSHIP_TEAM.map((m) => `${m.name} (${m.role})`).join(' & ')}.
+                  Led by{' '}
+                  {LEADERSHIP_TEAM.map((m) => `${m.name} (${m.role})`).join(', ')}.
                 </p>
               </div>
               <a

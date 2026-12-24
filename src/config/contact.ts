@@ -43,7 +43,8 @@ export interface TeamMemberProfile {
   name: string;
   role: string;
   initials: string;
-  mailboxId: string;
+  avatarSrc?: string;
+  mailboxId?: string;
 }
 
 export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
@@ -103,8 +104,8 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
   },
   {
     id: 'co-founder',
-    department: 'Co-Founder',
-    description: 'Direct correspondence for Hypebite Co-Founder Sagar.',
+    department: 'Founder (Sagar)',
+    description: 'Direct correspondence for Hypebite Founder Sagar.',
     address: 'sagar@hypebite.host',
     icon: 'user-check',
     confirmed: true,
@@ -114,22 +115,32 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
 
 export const LEADERSHIP_TEAM: TeamMemberProfile[] = [
   {
+    id: 'sagar',
+    name: 'Sagar',
+    role: 'Founder',
+    initials: 'S',
+    avatarSrc: '/assets/team/sagar.jpg',
+    mailboxId: 'co-founder',
+  },
+  {
     id: 'pratham-singla',
     name: 'Pratham Singla',
     role: 'Founder',
     initials: 'PS',
+    avatarSrc: '/assets/team/pratham.jpg',
     mailboxId: 'founder',
   },
   {
-    id: 'sagar',
-    name: 'Sagar',
+    id: 'rengoku',
+    name: 'Rengoku',
     role: 'Co-Founder',
-    initials: 'S',
-    mailboxId: 'co-founder',
+    initials: 'R',
+    avatarSrc: '/assets/team/rengoku.jpg',
   },
 ];
 
-export function getActiveMailbox(mailboxId: string): ContactMailboxConfig | null {
+export function getActiveMailbox(mailboxId?: string): ContactMailboxConfig | null {
+  if (!mailboxId) return null;
   const entry = CONTACT_MAILBOXES.find((item) => item.id === mailboxId);
   if (!entry || !entry.confirmed || !entry.enabled) return null;
   return entry;
