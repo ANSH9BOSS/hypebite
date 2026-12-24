@@ -130,6 +130,7 @@ export function VPSHostingPage({
         }}
         onContactSupport={() => setDiscordNoticeContext('Hypebite Support')}
         onNavigateSection={(hash) => onNavigate('/', { hash })}
+        onNavigate={onNavigate}
       />
 
       <AnimatePresence>

@@ -69,6 +69,7 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
     heading: 'Company',
     row: 'primary',
     links: [
+      { id: 'about', label: 'About Us', kind: 'route', href: '/about' },
       { id: 'teams', label: 'Our Team', kind: 'route', href: '/teams' },
       { id: 'contact', label: 'Contact Us', kind: 'route', href: '/contact' },
       {
@@ -219,6 +220,12 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
         label: 'Terms of Service (TOS)',
         kind: 'route',
         href: '/terms-of-service',
+      },
+      {
+        id: 'sla',
+        label: 'Service Level Agreement (SLA)',
+        kind: 'route',
+        href: '/sla',
       },
       {
         id: 'refund-policy',

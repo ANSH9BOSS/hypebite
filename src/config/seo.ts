@@ -146,6 +146,18 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
     ogType: 'website',
     schemaName: 'Advanced DDoS Protection',
   },
+  '/about': {
+    canonicalPath: '/about',
+    title: 'About Us — Hypebite',
+    description:
+      'Learn about Hypebite, our mission, leadership, and low-latency Minecraft, Game Server, Discord Bot, and VPS hosting across Delhi, Mumbai, and Noida.',
+    twitterDescription:
+      'Learn about Hypebite and our Indian hosting infrastructure.',
+    ogImagePath: '/og-image.png',
+    ogImageAlt: 'About Hypebite Hosting',
+    ogType: 'website',
+    schemaName: 'About Hypebite',
+  },
   '/teams': {
     canonicalPath: '/teams',
     title: 'Teams — Hypebite',
@@ -194,6 +206,18 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
     ogType: 'website',
     schemaName: 'Privacy Policy',
   },
+  '/sla': {
+    canonicalPath: '/sla',
+    title: 'Service Level Agreement (SLA) — Hypebite',
+    description:
+      'Review Hypebite’s 99.9% VPS uptime commitment, credit tiers, 72-hour game server outage rule, maintenance windows, and support response targets.',
+    twitterDescription:
+      'Hypebite Service Level Agreement (SLA): uptime commitments, response targets, and credits.',
+    ogImagePath: '/og-image.png',
+    ogImageAlt: 'Hypebite Service Level Agreement',
+    ogType: 'website',
+    schemaName: 'Service Level Agreement',
+  },
   '/refund-policy': {
     canonicalPath: '/refund-policy',
     title: 'Refund Policy — Hypebite',
@@ -211,8 +235,10 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
 const PATH_ALIASES: Record<string, string> = {
   '/hosting/discord-bots': '/discord-bots',
   '/hosting/vps': '/vps',
+  '/about-us': '/about',
   '/terms': '/terms-of-service',
   '/privacy': '/privacy-policy',
+  '/service-level-agreement': '/sla',
   '/refunds': '/refund-policy',
 };
 

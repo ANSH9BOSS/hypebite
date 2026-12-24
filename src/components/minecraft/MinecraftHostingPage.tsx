@@ -504,6 +504,7 @@ export function MinecraftHostingPage({
         onSelectService={(serviceId) => onNavigate('/', { serviceId })}
         onContactSupport={() => setSupportModalOpen(true)}
         onNavigateSection={(hash) => onNavigate('/', { hash })}
+        onNavigate={onNavigate}
       />
 
       <AnimatePresence>

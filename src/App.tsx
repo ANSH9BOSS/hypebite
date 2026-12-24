@@ -49,6 +49,11 @@ const MinecraftHostingPage = lazy(() =>
     default: m.MinecraftHostingPage,
   }))
 );
+const AboutPage = lazy(() =>
+  import('./components/pages/AboutPage').then((m) => ({
+    default: m.AboutPage,
+  }))
+);
 const ContactPage = lazy(() =>
   import('./components/pages/ContactPage').then((m) => ({
     default: m.ContactPage,
@@ -72,6 +77,11 @@ const TermsOfServicePage = lazy(() =>
 const PrivacyPolicyPage = lazy(() =>
   import('./components/pages/LegalDocumentPage').then((m) => ({
     default: m.PrivacyPolicyPage,
+  }))
+);
+const SlaPage = lazy(() =>
+  import('./components/pages/LegalDocumentPage').then((m) => ({
+    default: m.SlaPage,
   }))
 );
 const RefundPolicyPage = lazy(() =>
@@ -195,12 +205,15 @@ function HypebiteRouter() {
   const isGamesRoute = isGameHostingPath(pathname);
   const activeGameSlug = parseGameSlugFromPath(pathname);
   const isDdosRoute = pathname === '/ddos-protection';
+  const isAboutRoute = pathname === '/about' || pathname === '/about-us';
   const isTeamsRoute = pathname === '/teams';
   const isContactRoute = pathname === '/contact';
   const isTermsRoute =
     pathname === '/terms-of-service' || pathname === '/terms';
   const isPrivacyRoute =
     pathname === '/privacy-policy' || pathname === '/privacy';
+  const isSlaRoute =
+    pathname === '/sla' || pathname === '/service-level-agreement';
   const isRefundRoute =
     pathname === '/refund-policy' || pathname === '/refunds';
 
@@ -450,6 +463,14 @@ function HypebiteRouter() {
     );
   }
 
+  if (isAboutRoute) {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <AboutPage currentPath="/about" onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
   if (isTeamsRoute) {
     return (
       <Suspense fallback={renderRouteFallback}>
@@ -478,6 +499,14 @@ function HypebiteRouter() {
     return (
       <Suspense fallback={renderRouteFallback}>
         <PrivacyPolicyPage currentPath="/privacy-policy" onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (isSlaRoute) {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <SlaPage currentPath="/sla" onNavigate={navigate} />
       </Suspense>
     );
   }

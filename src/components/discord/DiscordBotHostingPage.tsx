@@ -181,6 +181,7 @@ export function DiscordBotHostingPage({
         }}
         onContactSupport={() => setSupportModalOpen(true)}
         onNavigateSection={(hash) => onNavigate('/', { hash })}
+        onNavigate={onNavigate}
       />
 
       <AnimatePresence>

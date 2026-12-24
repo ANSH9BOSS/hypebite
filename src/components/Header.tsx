@@ -15,7 +15,9 @@ import {
   ExternalLink,
   FileText,
   Gamepad2,
+  Gauge,
   Home,
+  Info,
   LayoutDashboard,
   Lock,
   Mail,
@@ -98,6 +100,8 @@ export function Header({
     normalizedPath.startsWith('/vps') ||
     normalizedPath.startsWith('/hosting/vps');
   const isMoreRoute =
+    normalizedPath === '/about' ||
+    normalizedPath === '/about-us' ||
     normalizedPath === '/ddos-protection' ||
     normalizedPath === '/teams' ||
     normalizedPath === '/contact' ||
@@ -105,6 +109,8 @@ export function Header({
     normalizedPath === '/terms-of-service' ||
     normalizedPath === '/privacy' ||
     normalizedPath === '/privacy-policy' ||
+    normalizedPath === '/sla' ||
+    normalizedPath === '/service-level-agreement' ||
     normalizedPath === '/refunds' ||
     normalizedPath === '/refund-policy';
 
@@ -244,6 +250,13 @@ export function Header({
     })),
     more: [
       {
+        id: 'about',
+        label: 'About Us',
+        href: '/about',
+        icon: Info,
+        active: normalizedPath === '/about' || normalizedPath === '/about-us',
+      },
+      {
         id: 'ddos-protection',
         label: 'DDoS Protection',
         href: '/ddos-protection',
@@ -279,6 +292,15 @@ export function Header({
         icon: Lock,
         active:
           normalizedPath === '/privacy' || normalizedPath === '/privacy-policy',
+      },
+      {
+        id: 'sla',
+        label: 'SLA',
+        href: '/sla',
+        icon: Gauge,
+        active:
+          normalizedPath === '/sla' ||
+          normalizedPath === '/service-level-agreement',
       },
       {
         id: 'refund-policy',
