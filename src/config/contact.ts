@@ -104,8 +104,8 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
   },
   {
     id: 'co-founder',
-    department: 'Founder (Sagar)',
-    description: 'Direct correspondence for Hypebite Founder Sagar.',
+    department: 'Founder (Sagar Mandal)',
+    description: 'Direct correspondence for Hypebite Founder Sagar Mandal.',
     address: 'sagar@hypebite.host',
     icon: 'user-check',
     confirmed: true,
@@ -116,9 +116,9 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
 export const LEADERSHIP_TEAM: TeamMemberProfile[] = [
   {
     id: 'sagar',
-    name: 'Sagar',
+    name: 'Sagar Mandal',
     role: 'Founder',
-    initials: 'S',
+    initials: 'SM',
     avatarSrc: '/assets/team/sagar.jpg',
     mailboxId: 'co-founder',
   },

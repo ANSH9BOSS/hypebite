@@ -311,7 +311,7 @@ const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
     canonicalPath: '/teams',
     title: 'Our Team — Hypebite Founders & Leadership',
     description:
-      'Meet the people behind Hypebite hosting: Founders Sagar and Pratham Singla.',
+      'Meet the people behind Hypebite hosting: Founders Sagar Mandal and Pratham Singla.',
     twitterDescription:
       'Meet the leadership team behind Hypebite hosting.',
     ogImagePath: '/og-teams.png',
@@ -624,7 +624,7 @@ export function buildJsonLd(seo: ResolvedPageSeo): string {
       name: 'India',
     },
     founder: [
-      { '@type': 'Person', name: 'Sagar' },
+      { '@type': 'Person', name: 'Sagar Mandal' },
       { '@type': 'Person', name: 'Pratham Singla' },
     ],
     contactPoint: [
