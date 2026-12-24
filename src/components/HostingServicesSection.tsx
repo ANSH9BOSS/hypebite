@@ -379,15 +379,17 @@ export function HostingServicesSection({
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-14 sm:mt-20 md:grid-cols-3 lg:gap-x-7 xl:gap-x-8">
-          {services.map((service, index) => (
-            <InteractiveServiceCard
-              key={service.id}
-              service={service}
-              index={index}
-              reducedMotion={reducedMotion}
-              onExploreService={onExploreService}
-            />
-          ))}
+          {services
+            .filter((service) => service.catalog.featuredInCatalog !== false)
+            .map((service, index) => (
+              <InteractiveServiceCard
+                key={service.id}
+                service={service}
+                index={index}
+                reducedMotion={reducedMotion}
+                onExploreService={onExploreService}
+              />
+            ))}
         </div>
       </div>
     </section>

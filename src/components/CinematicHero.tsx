@@ -9,6 +9,7 @@ import { HeroBackground } from './HeroBackground';
 import { HeroContent } from './HeroContent';
 import { HostingServicesSection } from './HostingServicesSection';
 import { MinecraftPlanPicker } from './MinecraftPlanPicker';
+import { MoreGamesSection } from './MoreGamesSection';
 import { ParticleLayer } from './ParticleLayer';
 import { PlatformPerksSection } from './PlatformPerksSection';
 import { ServiceCarousel } from './ServiceCarousel';
@@ -99,15 +100,24 @@ export function CinematicHero({
         onNavigate('/vps', { hash: '#vps-configurator' });
         return;
       }
-      scrollToHomepageSection('hosting-services');
+      const matchedService = services.find((s) => s.id === serviceId);
+      if (matchedService && matchedService.catalog.route.startsWith('/games/')) {
+        onNavigate(matchedService.catalog.route, { hash: '#game-plans' });
+        return;
+      }
+      scrollToHomepageSection('more-games');
     },
-    [onNavigate, scrollToHomepageSection]
+    [onNavigate, scrollToHomepageSection, services]
   );
 
   const handleHeroCta = useCallback(
-    (_cta: ServiceCta, kind: 'primary' | 'secondary') => {
+    (cta: ServiceCta, kind: 'primary' | 'secondary') => {
       if (kind === 'primary') {
         navigateToServicePlans(contentService.id);
+        return;
+      }
+      if (cta.href === '#more-games') {
+        scrollToHomepageSection('more-games');
         return;
       }
       scrollToHomepageSection('platform-perks');
@@ -204,6 +214,11 @@ export function CinematicHero({
         services={services}
         reducedMotion={isReducedMotion}
         onExploreService={(service) => navigateToServicePlans(service.id)}
+      />
+
+      <MoreGamesSection
+        reducedMotion={isReducedMotion}
+        onNavigate={onNavigate}
       />
 
       <WhyHypebiteSection reducedMotion={isReducedMotion} />

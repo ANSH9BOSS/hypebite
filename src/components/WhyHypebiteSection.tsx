@@ -1,6 +1,7 @@
 import { BadgeCheck, Cpu, LifeBuoy, Smile, Star } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTheme } from '../context/ThemeContext';
+import { HardwareCircuitSvg, SupportSignalSvg } from './games/GameSceneSvg';
 
 export interface WhyHypebiteSectionProps {
   reducedMotion: boolean;
@@ -144,6 +145,10 @@ export function WhyHypebiteSection({ reducedMotion }: WhyHypebiteSectionProps) {
                 </p>
               </div>
             </div>
+
+            <div className="mt-auto pt-4">
+              <SupportSignalSvg reducedMotion={reducedMotion} isLight={isLight} />
+            </div>
           </motion.article>
 
           <motion.article
@@ -156,9 +161,11 @@ export function WhyHypebiteSection({ reducedMotion }: WhyHypebiteSectionProps) {
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 -bottom-24 flex items-center justify-center"
             >
-              <div
-                className={`relative flex h-[300px] w-[300px] items-center justify-center rounded-full border ${
-                  isLight ? 'border-[#10b981]/20' : 'border-[#34d399]/14'
+              <motion.div
+                animate={reducedMotion ? undefined : { rotate: 360 }}
+                transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+                className={`relative flex h-[300px] w-[300px] items-center justify-center rounded-full border border-dashed ${
+                  isLight ? 'border-[#10b981]/25' : 'border-[#34d399]/18'
                 }`}
               >
                 <div
@@ -172,7 +179,7 @@ export function WhyHypebiteSection({ reducedMotion }: WhyHypebiteSectionProps) {
                     }`}
                   />
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             <div className="relative z-10 flex items-start gap-4">
@@ -317,6 +324,10 @@ export function WhyHypebiteSection({ reducedMotion }: WhyHypebiteSectionProps) {
                   with fast NVMe SSD storage for responsive workloads.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-auto pt-4">
+              <HardwareCircuitSvg reducedMotion={reducedMotion} isLight={isLight} />
             </div>
           </motion.article>
         </div>

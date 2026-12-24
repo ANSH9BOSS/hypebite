@@ -21,6 +21,7 @@ import {
   type PlanetaryPlanId,
 } from '../config/minecraftHosting';
 import { useTheme } from '../context/ThemeContext';
+import { PlanPickerGaugeSvg } from './games/GameSceneSvg';
 
 type MonthlyTierId = 'budget' | 'standard' | 'premium';
 type TierPreference = 'auto' | MonthlyTierId;
@@ -1143,30 +1144,38 @@ export function MinecraftPlanPicker({
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleShare}
-                    aria-label="Copy shareable configuration link"
-                    title={shareCopied ? 'Link copied' : 'Copy share link'}
-                    className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-[12.5px] font-medium transition-colors whitespace-nowrap shrink-0 ${
-                      shareCopied
-                        ? isLight
-                          ? 'border-emerald-600/40 bg-emerald-50 text-emerald-700'
-                          : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
-                        : isLight
-                          ? 'border-[#e4e4e7] bg-[#fafafa] text-[#52525b] hover:border-[#a1a1aa] hover:text-[#090909]'
-                          : 'border-white/[0.1] bg-[#1d1d20] text-[#a1a1aa] hover:border-white/25 hover:text-white'
-                    }`}
-                  >
-                    {shareCopied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        Copied
-                      </>
-                    ) : (
-                      <Share2 className="h-4 w-4" aria-hidden="true" />
-                    )}
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <PlanPickerGaugeSvg
+                      utilizationPct={calculation.utilizationPct}
+                      tpsRiskLabel={calculation.tpsRiskLabel}
+                      reducedMotion={reducedMotion}
+                      isLight={isLight}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      aria-label="Copy shareable configuration link"
+                      title={shareCopied ? 'Link copied' : 'Copy share link'}
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-[12.5px] font-medium transition-colors whitespace-nowrap shrink-0 ${
+                        shareCopied
+                          ? isLight
+                            ? 'border-emerald-600/40 bg-emerald-50 text-emerald-700'
+                            : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                          : isLight
+                            ? 'border-[#e4e4e7] bg-[#fafafa] text-[#52525b] hover:border-[#a1a1aa] hover:text-[#090909]'
+                            : 'border-white/[0.1] bg-[#1d1d20] text-[#a1a1aa] hover:border-white/25 hover:text-white'
+                      }`}
+                    >
+                      {shareCopied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          Copied
+                        </>
+                      ) : (
+                        <Share2 className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {/* RAM Usage / TPS Risk Bar */}

@@ -499,7 +499,45 @@ html.theme-transitioning *::after {
   outline-offset: 4px;
 }
 
+@keyframes hb-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hb-marquee-left 36s linear infinite;
+}
+
+.hb-marquee-group:hover .hb-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes hb-twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.18);
+  }
+}
+
+.hb-star-twinkle {
+  animation: hb-twinkle var(--twinkle-dur, 4.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hb-marquee-track,
+  .hb-star-twinkle {
+    animation: none;
+  }
   .dynamic-theme-root,
   .mc-tier-theme-root,
   .bot-theme-root,

@@ -211,7 +211,27 @@ export function Footer({
           : 'border-white/[0.08] bg-[#07070c] text-white'
       }`}
     >
-      {/* Subtle starfield ambiance in Dark Mode matching reference screenshot */}
+      {/* Animated subtle top horizon SVG line */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 4"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] w-full"
+      >
+        <motion.line
+          x1="0"
+          y1="2"
+          x2="1200"
+          y2="2"
+          stroke={isLight ? 'rgba(9,9,9,0.22)' : 'rgba(255,255,255,0.45)'}
+          strokeWidth="2"
+          strokeDasharray="180 1020"
+          animate={reducedMotion ? undefined : { strokeDashoffset: [1200, 0] }}
+          transition={{ duration: 7.5, repeat: Infinity, ease: 'linear' }}
+        />
+      </svg>
+
+      {/* Subtle twinkling starfield ambiance in Dark Mode */}
       {!isLight && (
         <div
           aria-hidden="true"
@@ -221,20 +241,24 @@ export function Footer({
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(60% 50% at 50% 0%, rgba(120, 119, 198, 0.08) 0%, transparent 100%)',
+                'radial-gradient(60% 50% at 50% 0%, rgba(120, 119, 198, 0.1) 0%, transparent 100%)',
             }}
           />
           {STAR_DOTS.map((star, idx) => (
             <span
               key={idx}
-              className="absolute rounded-full bg-white"
-              style={{
-                left: star.left,
-                top: star.top,
-                width: `${star.size}px`,
-                height: `${star.size}px`,
-                opacity: star.opacity,
-              }}
+              className="hb-star-twinkle absolute rounded-full bg-white"
+              style={
+                {
+                  left: star.left,
+                  top: star.top,
+                  width: `${star.size}px`,
+                  height: `${star.size}px`,
+                  opacity: star.opacity,
+                  '--twinkle-dur': `${3.2 + (idx % 5) * 0.85}s`,
+                  '--twinkle-delay': `${(idx % 7) * 0.45}s`,
+                } as React.CSSProperties
+              }
             />
           ))}
         </div>
