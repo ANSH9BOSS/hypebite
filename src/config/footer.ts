@@ -1,4 +1,4 @@
-import { HYPEBITE_DISCORD_INVITE_URL } from './community';
+import { HYPEBITE_DISCORD_INVITE_URL, HYPEBITE_SOCIAL_URLS } from './community';
 import {
   HYPEBITE_BILLING_URL,
   HYPEBITE_MAIL_EMAIL,
@@ -55,12 +55,12 @@ export const FOOTER_BRAND = {
 } as const;
 
 export const FOOTER_SOCIAL_LINKS: FooterSocialLink[] = [
-  { id: 'discord', label: 'Discord', href: HYPEBITE_DISCORD_INVITE_URL },
-  { id: 'x', label: 'X', href: null },
-  { id: 'youtube', label: 'YouTube', href: null },
-  { id: 'tiktok', label: 'TikTok', href: null },
-  { id: 'instagram', label: 'Instagram', href: null },
-  { id: 'linkedin', label: 'LinkedIn', href: null },
+  { id: 'discord', label: 'Discord', href: HYPEBITE_SOCIAL_URLS.discord },
+  { id: 'x', label: 'X', href: HYPEBITE_SOCIAL_URLS.x },
+  { id: 'youtube', label: 'YouTube', href: HYPEBITE_SOCIAL_URLS.youtube },
+  { id: 'tiktok', label: 'TikTok', href: HYPEBITE_SOCIAL_URLS.tiktok },
+  { id: 'instagram', label: 'Instagram', href: HYPEBITE_SOCIAL_URLS.instagram },
+  { id: 'linkedin', label: 'LinkedIn', href: HYPEBITE_SOCIAL_URLS.linkedin },
 ];
 
 export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [

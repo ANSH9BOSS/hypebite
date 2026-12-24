@@ -33,7 +33,20 @@ export interface ResolvedPageSeo {
   ogImageType: string;
   ogType: 'website' | 'article';
   schemaName: string;
+  robots: string;
 }
+
+export const NOT_FOUND_SEO: PageSeoDefinition = {
+  canonicalPath: '/404',
+  title: 'Page Not Found (404) — Hypebite',
+  description:
+    'The page you requested could not be found on Hypebite. Explore Minecraft, Game Server, Discord Bot, and VPS hosting plans.',
+  twitterDescription: 'Page not found on Hypebite.',
+  ogImagePath: '/og-image.png',
+  ogImageAlt: 'Hypebite Hosting',
+  ogType: 'website',
+  schemaName: '404 Not Found',
+};
 
 export const HOMEPAGE_SEO: PageSeoDefinition = {
   canonicalPath: '/',
@@ -292,6 +305,7 @@ export function normalizeSeoPath(rawPathname: string): string {
 export function getSeoForPath(rawPathname: string): ResolvedPageSeo {
   const normalized = normalizeSeoPath(rawPathname);
   let entry = ROUTE_SEO_ENTRIES[normalized];
+  let isNotFound = false;
 
   if (!entry) {
     const gameSlug = parseGameSlugFromPath(normalized);
@@ -309,7 +323,8 @@ export function getSeoForPath(rawPathname: string): ResolvedPageSeo {
         schemaName: `${game.name} Server Hosting`,
       };
     } else {
-      entry = HOMEPAGE_SEO;
+      entry = NOT_FOUND_SEO;
+      isNotFound = true;
     }
   }
 
@@ -334,6 +349,7 @@ export function getSeoForPath(rawPathname: string): ResolvedPageSeo {
     ogImageType: OG_IMAGE_TYPE,
     ogType: entry.ogType ?? 'website',
     schemaName: entry.schemaName ?? entry.title,
+    robots: isNotFound ? 'noindex, follow' : 'index, follow',
   };
 }
 
@@ -408,6 +424,7 @@ export function buildSeoHeadMarkup(seo: ResolvedPageSeo): string {
   return [
     `<title>${title}</title>`,
     `    <meta name="description" content="${desc}" />`,
+    `    <meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
     `    <link rel="canonical" href="${canonical}" />`,
     `    <meta property="og:type" content="${seo.ogType}" />`,
     `    <meta property="og:site_name" content="${siteName}" />`,

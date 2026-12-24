@@ -127,9 +127,9 @@ export function AboutPage({ currentPath, onNavigate }: AboutPageProps) {
 
           <div className="mx-auto mt-10 max-w-3xl text-center">
             <motion.div
-              initial={isReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+              initial={isReducedMotion ? { opacity: 1 } : { opacity: 1, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: isReducedMotion ? 0.12 : 0.3, ease: REVEAL_EASE }}
+              transition={{ duration: isReducedMotion ? 0 : 0.24, ease: REVEAL_EASE }}
               className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)]"
             >
               <Info className="h-3.5 w-3.5" aria-hidden="true" />

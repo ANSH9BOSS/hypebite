@@ -114,6 +114,11 @@ const GameHostingPage = lazy(() =>
     default: m.GameHostingPage,
   }))
 );
+const NotFoundPage = lazy(() =>
+  import('./components/pages/NotFoundPage').then((m) => ({
+    default: m.NotFoundPage,
+  }))
+);
 
 function normalizePath(rawPath: string): string {
   const cleaned = rawPath.replace(/\/+$/, '');
@@ -281,6 +286,7 @@ function HypebiteRouter() {
     };
 
     upsertMeta('name', 'description', seo.description);
+    upsertMeta('name', 'robots', seo.robots);
     upsertMeta('property', 'og:type', seo.ogType);
     upsertMeta('property', 'og:site_name', seo.siteName);
     upsertMeta('property', 'og:title', seo.title);
@@ -402,10 +408,14 @@ function HypebiteRouter() {
 
   const renderRouteFallback = (
     <div
-      className="min-h-screen bg-[var(--bg-main)]"
+      className="flex min-h-screen items-center justify-center bg-[var(--bg-main)]"
       aria-busy="true"
       aria-label="Loading page"
-    />
+    >
+      <div className="flex flex-col items-center gap-3">
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--border-color)] border-t-[var(--text-primary)]" />
+      </div>
+    </div>
   );
 
   if (activeMinecraftTier) {
@@ -565,12 +575,40 @@ function HypebiteRouter() {
     );
   }
 
-  return <CinematicHero currentPath={pathname} onNavigate={navigate} />;
+  if (pathname === '/') {
+    return <CinematicHero currentPath={pathname} onNavigate={navigate} />;
+  }
+
+  return (
+    <Suspense fallback={renderRouteFallback}>
+      <NotFoundPage currentPath={pathname} onNavigate={navigate} />
+    </Suspense>
+  );
+}
+
+const INTRO_SEEN_KEY = 'hypebite-intro-seen';
+
+function shouldShowIntroLoader(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = normalizePath(window.location.pathname);
+  if (path !== '/') return false;
+  try {
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
+  } catch {
+    return false;
+  }
 }
 
 export default function App() {
-  const [showIntroLoader, setShowIntroLoader] = useState(true);
+  const [showIntroLoader, setShowIntroLoader] = useState<boolean>(
+    shouldShowIntroLoader
+  );
   const handleIntroComplete = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      // sessionStorage unavailable
+    }
     setShowIntroLoader(false);
   }, []);
 
