@@ -111,6 +111,15 @@ export const CONTACT_MAILBOXES: ContactMailboxConfig[] = [
     confirmed: true,
     enabled: true,
   },
+  {
+    id: 'rengoku',
+    department: 'Co-Founder',
+    description: 'Direct correspondence for Hypebite Co-Founder Rengoku.',
+    address: 'rengoku@hypebite.host',
+    icon: 'user-check',
+    confirmed: true,
+    enabled: true,
+  },
 ];
 
 export const LEADERSHIP_TEAM: TeamMemberProfile[] = [
@@ -136,6 +145,7 @@ export const LEADERSHIP_TEAM: TeamMemberProfile[] = [
     role: 'Co-Founder',
     initials: 'R',
     avatarSrc: '/assets/team/rengoku.jpg',
+    mailboxId: 'rengoku',
   },
 ];
 
