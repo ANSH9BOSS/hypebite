@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, Copy, Search } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { pushEvent } from '../../lib/analytics';
 import { BLOG_ARTICLES, getBlogArticleBySlug } from '../../config/blogArticles';
 import { Footer } from '../Footer';
 import { Header } from '../Header';
@@ -16,6 +17,13 @@ export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
   const article = slug ? getBlogArticleBySlug(slug) : undefined;
+  useEffect(() => {
+    if (!article) return;
+    pushEvent('blog_engaged', {
+      action_label: article.slug,
+      page_path: `/blog/${article.slug}`,
+    });
+  }, [article]);
   const categories = ['All', 'Minecraft', 'Discord Bots', 'VPS & Infra', 'Domains & Tools'];
   const filtered = BLOG_ARTICLES.filter((a) => {
     const matchCat = category === 'All' || a.category === category;
@@ -82,6 +90,10 @@ export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
                         type="button"
                         onClick={() => {
                           void navigator.clipboard?.writeText(s.code || '');
+                          pushEvent('copy_clicked', {
+                            action_label: `${article.slug}:code_${i}`,
+                            page_path: currentPath,
+                          });
                           setCopiedIdx(i);
                           setTimeout(() => setCopiedIdx(null), 1500);
                         }}

@@ -8,6 +8,7 @@ import {
   type PlanetaryPlanConfig,
 } from '../../config/minecraftHosting';
 import { MC_EASE_PRIMARY } from '../../config/minecraftMotion';
+import { trackBeginCheckout } from '../../lib/analytics';
 import { BorderBeamPanel } from '../ui/border-beam-panel';
 import { AnimatedPrice } from './AnimatedPrice';
 import { BillingRedirectButton } from './BillingRedirectButton';
@@ -284,7 +285,28 @@ export function OrderSummary({
         )}
 
         <div className="mt-5">
-          <BillingRedirectButton disabled={!hasSelection} />
+          <BillingRedirectButton
+            disabled={!hasSelection}
+            onCheckoutClick={() => {
+              if (totalPrice === null || effectiveRamGb === null) return;
+              trackBeginCheckout(
+                {
+                  item_id: isCustomRam
+                    ? `mc-${tier.id}-custom-${effectiveRamGb}gb`
+                    : (confirmedPlan?.id ?? `mc-${tier.id}-${effectiveRamGb}gb`),
+                  item_name: `Minecraft ${tier.name} - ${selectedPlanLabel}`,
+                  item_category: 'Minecraft Hosting',
+                  item_variant: `${effectiveRamGb} GB RAM`,
+                  price: totalPrice,
+                },
+                isHourly ? 'hourly' : billingCycle,
+                {
+                  ram_gb: effectiveRamGb,
+                  ...(isHourly ? { selected_duration: `${safeHours}h` } : {}),
+                }
+              );
+            }}
+          />
         </div>
       </div>
       </BorderBeamPanel>

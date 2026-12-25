@@ -1,0 +1,174 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-12-25 13:10:00",
+  "containerVersion": {
+    "path": "accounts/0/containers/0/versions/0",
+    "accountId": "0",
+    "containerId": "0",
+    "containerVersionId": "0",
+    "container": {
+      "path": "accounts/0/containers/0",
+      "accountId": "0",
+      "containerId": "0",
+      "name": "Hypebite Hosting (www.hypebite.host)",
+      "publicId": "GTM-KWPSXP7T",
+      "usageContext": ["WEB"]
+    },
+    "tag": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "1",
+        "name": "GA4 — Google Tag (G-H6JMFNZEMS)",
+        "type": "googtag",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "tagId", "value": "G-H6JMFNZEMS" },
+          {
+            "type": "LIST",
+            "key": "configSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "parameter", "value": "send_page_view" },
+                  { "type": "TEMPLATE", "key": "parameterValue", "value": "false" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["2147479553"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [{ "type": "TEMPLATE", "value": "analytics_storage" }]
+          }
+        }
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "2",
+        "name": "GA4 — SPA Page View",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "BOOLEAN", "key": "sendEcommerceData", "value": "false" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "page_view" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-H6JMFNZEMS" },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_path" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - page_path}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_title" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - page_title}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_section" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - page_section}}" }] }
+            ]
+          }
+        ],
+        "firingTriggerId": ["10"]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "3",
+        "name": "GA4 — Key Event: checkout_click",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "eventName", "value": "checkout_click" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-H6JMFNZEMS" },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_path" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - page_path}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "action_label" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - action_label}}" }] }
+            ]
+          }
+        ],
+        "firingTriggerId": ["11"]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "4",
+        "name": "GA4 — Key Event: discord_join_click",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "eventName", "value": "discord_join_click" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-H6JMFNZEMS" },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_path" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - page_path}}" }] }
+            ]
+          }
+        ],
+        "firingTriggerId": ["12"]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "5",
+        "name": "GA4 — Key Event: generate_lead",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "eventName", "value": "generate_lead" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-H6JMFNZEMS" }
+        ],
+        "firingTriggerId": ["13"]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "6",
+        "name": "GA4 — Ecommerce Events (view_item / select_item / begin_checkout)",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "BOOLEAN", "key": "sendEcommerceData", "value": "true" },
+          { "type": "TEMPLATE", "key": "getEcommerceDataFrom", "value": "dataLayer" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "{{Event}}" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-H6JMFNZEMS" }
+        ],
+        "firingTriggerId": ["14"]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "7",
+        "name": "GA4 — Engagement Events (tools / blog / faq / copy)",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "eventName", "value": "{{Event}}" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-H6JMFNZEMS" },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "tool_name" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - tool_name}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "action_label" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - action_label}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_path" }, { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - page_path}}" }] }
+            ]
+          }
+        ],
+        "firingTriggerId": ["15"]
+      }
+    ],
+    "trigger": [
+      { "accountId": "0", "containerId": "0", "triggerId": "10", "name": "CE - page_view", "type": "CUSTOM_EVENT", "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "page_view" }] }] },
+      { "accountId": "0", "containerId": "0", "triggerId": "11", "name": "CE - checkout_click", "type": "CUSTOM_EVENT", "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "checkout_click" }] }] },
+      { "accountId": "0", "containerId": "0", "triggerId": "12", "name": "CE - discord_join_click", "type": "CUSTOM_EVENT", "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "discord_join_click" }] }] },
+      { "accountId": "0", "containerId": "0", "triggerId": "13", "name": "CE - generate_lead", "type": "CUSTOM_EVENT", "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "generate_lead" }] }] },
+      { "accountId": "0", "containerId": "0", "triggerId": "14", "name": "CE - Ecommerce", "type": "CUSTOM_EVENT", "customEventFilter": [{ "type": "MATCH_REGEX", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "^(view_item_list|view_item|select_item|begin_checkout)$" }] }] },
+      { "accountId": "0", "containerId": "0", "triggerId": "15", "name": "CE - Engagement", "type": "CUSTOM_EVENT", "customEventFilter": [{ "type": "MATCH_REGEX", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "^(calculator_used|config_downloaded|copy_clicked|faq_toggled|blog_engaged|billing_cycle_selected|nav_clicked)$" }] }] }
+    ],
+    "variable": [
+      { "accountId": "0", "containerId": "0", "variableId": "1", "name": "DLV - page_path", "type": "v", "parameter": [{ "type": "INTEGER", "key": "dataLayerVersion", "value": 2 }, { "type": "TEMPLATE", "key": "name", "value": "page_path" }] },
+      { "accountId": "0", "containerId": "0", "variableId": "2", "name": "DLV - page_title", "type": "v", "parameter": [{ "type": "INTEGER", "key": "dataLayerVersion", "value": 2 }, { "type": "TEMPLATE", "key": "name", "value": "page_title" }] },
+      { "accountId": "0", "containerId": "0", "variableId": "3", "name": "DLV - page_section", "type": "v", "parameter": [{ "type": "INTEGER", "key": "dataLayerVersion", "value": 2 }, { "type": "TEMPLATE", "key": "name", "value": "page_section" }] },
+      { "accountId": "0", "containerId": "0", "variableId": "4", "name": "DLV - tool_name", "type": "v", "parameter": [{ "type": "INTEGER", "key": "dataLayerVersion", "value": 2 }, { "type": "TEMPLATE", "key": "name", "value": "tool_name" }] },
+      { "type": "v", "accountId": "0", "containerId": "0", "variableId": "5", "name": "DLV - action_label", "parameter": [{ "type": "INTEGER", "key": "dataLayerVersion", "value": 2 }, { "type": "TEMPLATE", "key": "name", "value": "action_label" }] }
+    ]
+  }
+}

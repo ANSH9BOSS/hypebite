@@ -42,6 +42,24 @@
     <script>
       (function () {
         try {
+          var p = (window.location.pathname || '/').toLowerCase();
+          if (p === '/pay' || p.indexOf('/pay/') === 0 || p.indexOf('/api/') === 0) return;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+          window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            wait_for_update: 500
+          });
+        } catch (e) {}
+      })();
+    </script>
+
+    <script>
+      (function () {
+        try {
           var saved = window.localStorage.getItem('hypebite-theme');
           var theme = saved === 'light' ? 'light' : 'dark';
           var root = document.documentElement;

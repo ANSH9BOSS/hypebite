@@ -6,10 +6,12 @@ import { useTierTheme } from './TierThemeProvider';
 
 export interface BillingRedirectButtonProps {
   disabled: boolean;
+  onCheckoutClick?: () => void;
 }
 
 export function BillingRedirectButton({
   disabled,
+  onCheckoutClick,
 }: BillingRedirectButtonProps) {
   const { reducedMotion } = useTierTheme();
 
@@ -31,6 +33,7 @@ export function BillingRedirectButton({
       href={HYPEBITE_BILLING_URL}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={onCheckoutClick}
       whileHover={reducedMotion ? undefined : { y: -2, scale: 1.015 }}
       whileTap={reducedMotion ? undefined : { scale: 0.985 }}
       transition={{ duration: MC_TIMING.buttonHover, ease: MC_EASE_PRIMARY }}

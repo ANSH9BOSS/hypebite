@@ -31,6 +31,7 @@ import {
 } from '../../config/contact';
 import { useTheme } from '../../context/ThemeContext';
 import { useHostingHeroContext } from '../DynamicThemeProvider';
+import { pushEvent } from '../../lib/analytics';
 import { Footer } from '../Footer';
 import { Header } from '../Header';
 
@@ -101,6 +102,10 @@ function ContactDepartmentCard({
     if (!active) return;
     try {
       await navigator.clipboard.writeText(entry.address);
+      pushEvent('copy_clicked', {
+        action_label: `contact_${entry.id}`,
+        page_path: '/contact',
+      });
       setCopied(true);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);

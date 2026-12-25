@@ -1,3 +1,4 @@
+import { pushEvent } from '../../lib/analytics';
 import { Footer } from '../Footer';
 import { Header } from '../Header';
 
@@ -25,8 +26,20 @@ export function FaqPage({ currentPath, onNavigate }: PageProps) {
           <p className="text-sm text-zinc-400">Answers about Minecraft hosting, INR billing, Discord bots, VPS, ping, and support.</p>
         </header>
         <div className="space-y-3">
-          {FAQS.map((item) => (
-            <details key={item.q} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5" open>
+          {FAQS.map((item, idx) => (
+            <details
+              key={item.q}
+              onToggle={(e) => {
+                if ((e.currentTarget as HTMLDetailsElement).open) {
+                  pushEvent('faq_toggled', {
+                    action_label: `faq_${idx + 1}`,
+                    page_path: currentPath,
+                  });
+                }
+              }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+              open
+            >
               <summary className="cursor-pointer text-base font-semibold text-white">{item.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.a}</p>
             </details>

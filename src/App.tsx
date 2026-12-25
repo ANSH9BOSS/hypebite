@@ -38,6 +38,12 @@ import {
   parseVpsCategoryIndex,
 } from './config/vpsHosting';
 import { ThemeProvider } from './context/ThemeContext';
+import { ConsentBanner } from './components/ConsentBanner';
+import {
+  bindGlobalOutboundTracking,
+  initAnalytics,
+  trackPageView,
+} from './lib/analytics';
 
 const DiscordBotHostingPage = lazy(() =>
   import('./components/discord/DiscordBotHostingPage').then((m) => ({
@@ -354,6 +360,8 @@ function HypebiteRouter() {
     }
     jsonLdScript.id = 'hypebite-jsonld';
     jsonLdScript.textContent = buildJsonLd(seo);
+
+    trackPageView(pathname, seo.title);
   }, [pathname]);
 
   const navigate = useCallback(
@@ -709,12 +717,18 @@ export default function App() {
     setShowIntroLoader(false);
   }, []);
 
+  useEffect(() => {
+    initAnalytics();
+    return bindGlobalOutboundTracking();
+  }, []);
+
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <DynamicThemeProvider services={HOSTING_SERVICES}>
           {showIntroLoader && <IntroLoader onComplete={handleIntroComplete} />}
           <HypebiteRouter />
+          <ConsentBanner />
         </DynamicThemeProvider>
       </MotionConfig>
     </ThemeProvider>

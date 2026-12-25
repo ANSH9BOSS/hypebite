@@ -1,5 +1,6 @@
 import { ArrowLeft, Calculator, Check, Copy, Download, Wrench } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { pushEvent } from '../../lib/analytics';
 import { Footer } from '../Footer';
 import { Header } from '../Header';
 
@@ -63,8 +64,21 @@ export function ToolsPage({ currentPath, toolSlug, onNavigate }: ToolsPageProps)
     'spawn-protection=16',
   ].join('\n');
 
-  const copyText = (text: string) => {
+  useEffect(() => {
+    if (!toolSlug) return;
+    pushEvent('calculator_used', {
+      tool_name: toolSlug,
+      page_path: `/tools/${toolSlug}`,
+    });
+  }, [toolSlug]);
+
+  const copyText = (text: string, label = 'output') => {
     void navigator.clipboard?.writeText(text);
+    pushEvent('copy_clicked', {
+      tool_name: toolSlug || 'tools',
+      action_label: label,
+      page_path: currentPath,
+    });
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -182,7 +196,7 @@ export function ToolsPage({ currentPath, toolSlug, onNavigate }: ToolsPageProps)
               <p className="text-emerald-400">{renderMotdLine(motd1)}</p>
               <p className="text-amber-300">{renderMotdLine(motd2)}</p>
             </div>
-            <button type="button" onClick={() => copyText(`motd=${motd1.replace(/&/g, '\\u00A7')}\\n${motd2.replace(/&/g, '\\u00A7')}`)} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black">
+            <button type="button" onClick={() => copyText(`motd=${motd1.replace(/&/g, '\\u00A7')}\\n${motd2.replace(/&/g, '\\u00A7')}`, 'motd')} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black">
               {copied ? <><Check className="size-3.5" /> Copied</> : <><Copy className="size-3.5" /> Copy server.properties MOTD</>}
             </button>
           </section>
@@ -199,8 +213,8 @@ export function ToolsPage({ currentPath, toolSlug, onNavigate }: ToolsPageProps)
             <label className="flex items-center gap-2 text-xs text-zinc-300"><input type="checkbox" checked={srvOnlineMode} onChange={(e) => setSrvOnlineMode(e.target.checked)} /> online-mode=true (recommended)</label>
             <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/50 p-4 font-mono text-xs text-zinc-200"><code>{propsText}</code></pre>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => copyText(propsText)} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black">{copied ? <><Check className="size-3.5" /> Copied</> : <><Copy className="size-3.5" /> Copy file</>}</button>
-              <button type="button" onClick={() => { const blob = new Blob([propsText], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'server.properties'; a.click(); }} className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-4 py-2 text-xs font-medium text-white"><Download className="size-3.5" /> Download</button>
+              <button type="button" onClick={() => copyText(propsText, 'server_properties')} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black">{copied ? <><Check className="size-3.5" /> Copied</> : <><Copy className="size-3.5" /> Copy file</>}</button>
+              <button type="button" onClick={() => { pushEvent('config_downloaded', { tool_name: 'server-properties-generator', action_label: 'server.properties', page_path: currentPath }); const blob = new Blob([propsText], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'server.properties'; a.click(); }} className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-4 py-2 text-xs font-medium text-white"><Download className="size-3.5" /> Download</button>
             </div>
           </section>
         )}

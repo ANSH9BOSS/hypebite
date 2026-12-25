@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { ArrowRight, Check, Cpu, Shield, Timer, Zap } from 'lucide-react';
+import { trackViewItemList } from '../../lib/analytics';
 import { Footer } from '../Footer';
 import { Header } from '../Header';
 
@@ -47,6 +49,18 @@ const TIERS = [
 ];
 
 export function MinecraftHubPage({ currentPath, onNavigate }: PageProps) {
+  useEffect(() => {
+    trackViewItemList('Minecraft Hosting Tiers', [
+      { item_id: 'mc-budget-pluto', item_name: 'Budget Pluto (2 GB)', item_category: 'Minecraft Hosting', item_variant: 'Budget', price: 70 },
+      { item_id: 'mc-budget-triton', item_name: 'Budget Triton (4 GB)', item_category: 'Minecraft Hosting', item_variant: 'Budget', price: 140 },
+      { item_id: 'mc-standard-pluto', item_name: 'Standard Pluto (2 GB)', item_category: 'Minecraft Hosting', item_variant: 'Standard', price: 120 },
+      { item_id: 'mc-standard-triton', item_name: 'Standard Triton (4 GB)', item_category: 'Minecraft Hosting', item_variant: 'Standard', price: 240 },
+      { item_id: 'mc-premium-pluto', item_name: 'Premium Pluto (2 GB)', item_category: 'Minecraft Hosting', item_variant: 'Premium', price: 140 },
+      { item_id: 'mc-premium-triton', item_name: 'Premium Triton (4 GB)', item_category: 'Minecraft Hosting', item_variant: 'Premium', price: 280 },
+      { item_id: 'mc-hourly-lab', item_name: 'Hourly Testing Lab (1 GB/hr)', item_category: 'Minecraft Hosting', item_variant: 'Hourly', price: 1 },
+    ]);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-primary)]">
       <Header currentPath={currentPath} onNavigate={onNavigate} onOpenActionModal={() => onNavigate('/minecraft/budget')} />

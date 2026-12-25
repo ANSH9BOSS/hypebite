@@ -392,6 +392,18 @@ export function Footer({
 
             <button
               type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('hypebite:open-consent'))}
+              className={`accent-focus-ring rounded-lg px-2 py-1.5 text-[12px] font-medium transition-colors ${
+                isLight
+                  ? 'text-[#52525b] hover:bg-[#e4e4e7]/60 hover:text-[#090909]'
+                  : 'text-[#a1a1aa] hover:bg-white/[0.06] hover:text-white'
+              }`}
+            >
+              Cookie Settings
+            </button>
+
+            <button
+              type="button"
               onClick={handleScrollToTop}
               className={`accent-focus-ring group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
                 isLight
