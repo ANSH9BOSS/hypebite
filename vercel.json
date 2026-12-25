@@ -51,6 +51,19 @@
       ]
     },
     {
+      "source": "/fd9796d042dd428c8e952fa2e0bf512a.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
       "source": "/pay",
       "headers": [
         {

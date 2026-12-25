@@ -15,7 +15,12 @@
     "seo:audit": "tsx scripts/seo-audit.ts",
     "seo:validate": "tsx scripts/seo-audit.ts",
     "seo:report": "tsx scripts/seo-audit.ts",
-    "seo:test": "npm run build && tsx scripts/seo-audit.ts"
+    "seo:test": "npm run build && tsx scripts/seo-audit.ts",
+    "indexnow:verify": "node scripts/indexnow.mjs --mode=verify",
+    "indexnow:submit": "node scripts/indexnow.mjs --mode=submit",
+    "indexnow:changed": "node scripts/indexnow.mjs --mode=changed",
+    "indexnow:status": "node scripts/indexnow.mjs --mode=status",
+    "indexnow:dry-run": "node scripts/indexnow.mjs --mode=dry-run"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
