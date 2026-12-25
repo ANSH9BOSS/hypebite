@@ -475,6 +475,7 @@ async function startServer() {
     app.use(
       express.static(distDir, {
         index: false,
+        redirect: false,
         setHeaders(res, filePath) {
           if (filePath.endsWith('.webmanifest')) {
             res.setHeader('Content-Type', 'application/manifest+json');
