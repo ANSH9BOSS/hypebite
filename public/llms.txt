@@ -1,0 +1,33 @@
+# Hypebite Hosting
+
+> Hypebite Hosting provides low-latency Minecraft, Game Server, Discord Bot, and VPS Hosting in India across Delhi, Mumbai, and Noida with INR pricing, NVMe storage, and built-in DDoS protection.
+
+> Note: This optional llms.txt file is an informational summary for AI discovery and search assistants. It is not a ranking guarantee.
+
+## Official Pages
+- Homepage: https://hypebite.host/
+- Minecraft Hosting Hub: https://hypebite.host/minecraft-hosting
+- Minecraft Budget (₹35/GB/mo): https://hypebite.host/minecraft/budget
+- Minecraft Standard (₹60/GB/mo): https://hypebite.host/minecraft/standard
+- Minecraft Premium (₹70/GB/mo): https://hypebite.host/minecraft/premium
+- Hourly Minecraft Testing Lab (₹1–₹3/GB/hr): https://hypebite.host/minecraft/testing
+- Discord Bot Hosting (from ₹30/mo): https://hypebite.host/discord-bots
+- VPS Hosting (Intel, AMD, Ryzen): https://hypebite.host/vps
+- VDS Hosting: https://hypebite.host/vds
+- Game Server Hosting (15 titles): https://hypebite.host/games
+- DDoS Protection: https://hypebite.host/ddos-protection
+- Free Server Tools & Calculators: https://hypebite.host/tools
+- Guides & Blog: https://hypebite.host/blog
+- FAQ: https://hypebite.host/faq
+- Contact: https://hypebite.host/contact
+
+## Locations
+- Delhi, India
+- Mumbai, India
+- Noida, India
+
+## Contact
+- General: mail@hypebite.host
+- Technical Support: support@hypebite.host
+- Billing: billing@hypebite.host
+- Abuse Reports: abuse@hypebite.host

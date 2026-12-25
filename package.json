@@ -10,7 +10,12 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "seo:sitemap": "tsx scripts/prerender-seo.ts",
+    "seo:audit": "tsx scripts/seo-audit.ts",
+    "seo:validate": "tsx scripts/seo-audit.ts",
+    "seo:report": "tsx scripts/seo-audit.ts",
+    "seo:test": "npm run build && tsx scripts/seo-audit.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

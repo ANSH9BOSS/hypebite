@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://hypebite.host/</loc>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/bot-coder-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/bot-developer-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/bot-high-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/bot-starter-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/hero-discord-bots.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/hero-minecraft.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/hero-vps.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/hypebite-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/mc-budget-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/mc-budget-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/mc-budget-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/mc-premium-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/mc-premium-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/mc-standard-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/mc-standard-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/thumb-discord-bots.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/thumb-minecraft.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/thumb-vps.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/vps-amd-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/vps-intel-nav.webp</image:loc></image:image>
+    <image:image><image:loc>https://hypebite.host/assets/optimized/vps-ryzen-nav.webp</image:loc></image:image>
+  </url>
+</urlset>

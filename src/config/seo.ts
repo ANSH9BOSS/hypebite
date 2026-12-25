@@ -4,6 +4,7 @@ import {
   getGameStartingPrice,
   parseGameSlugFromPath,
 } from './games';
+import { BLOG_ARTICLES, getBlogArticleBySlug } from './blogArticles';
 
 export const SITE_ORIGIN = 'https://hypebite.host';
 export const SITE_NAME = 'Hypebite';
@@ -70,11 +71,11 @@ export interface CanonicalRouteEntry {
 
 export const HOMEPAGE_SEO: PageSeoDefinition = {
   canonicalPath: '/',
-  title: 'Hypebite — Minecraft, Game Server & VPS Hosting in India',
+  title: 'Minecraft, Game Server & VPS Hosting India | Hypebite',
   description:
-    'Low-latency Minecraft, Game Server, Discord Bot, and VPS Hosting in Delhi, Mumbai, and Noida. NVMe hardware, DDoS protection, and instant setup from ₹30/mo.',
+    'Explore affordable Minecraft server hosting, Discord bot hosting, VPS and game servers in India across Delhi, Mumbai, and Noida. NVMe hardware, DDoS protection, from ₹30/mo.',
   twitterDescription:
-    'Minecraft, Game Server, Discord Bot & VPS Hosting in India — NVMe power, DDoS protection, affordable pricing.',
+    'Minecraft, Game Server, Discord Bot & VPS Hosting in India — NVMe power, DDoS protection, INR pricing from ₹30/mo.',
   ogImagePath: '/og-image.png',
   ogImageAlt: 'Hypebite Minecraft, Game Server, Discord Bot and VPS Hosting in India',
   ogType: 'website',
@@ -125,6 +126,159 @@ const HOMEPAGE_FAQ_SCHEMA = [
 
 const ROUTE_SEO_ENTRIES: Record<string, PageSeoDefinition> = {
   '/': HOMEPAGE_SEO,
+  '/minecraft-hosting': {
+    canonicalPath: '/minecraft-hosting',
+    title: 'Minecraft Server Hosting India (Budget, Standard, Premium) | Hypebite',
+    description:
+      'Compare Hypebite Minecraft server hosting in India: Budget (₹35/GB), Standard (₹60/GB), Premium (₹70/GB), and Hourly Lab (₹1–₹3/GB/hr). Delhi, Mumbai & Noida NVMe servers.',
+    twitterDescription:
+      'Compare Budget (₹35/GB), Standard (₹60/GB), Premium (₹70/GB) & Hourly Minecraft hosting in India.',
+    ogImagePath: '/og-minecraft-standard.png',
+    ogImageAlt: 'Hypebite Minecraft Server Hosting India Comparison',
+    ogType: 'website',
+    schemaName: 'Minecraft Server Hosting India',
+    breadcrumbLabel: 'Minecraft Hosting',
+    priority: '0.95',
+    changefreq: 'weekly',
+    serviceOffer: {
+      name: 'Minecraft Server Hosting India',
+      description: 'Low-latency Paper, Fabric, Forge, and Bedrock-crossplay Minecraft hosting in India starting at ₹35/GB/mo.',
+      serviceType: 'Game Server Hosting',
+      lowPrice: 35,
+      priceCurrency: 'INR',
+      unitText: 'per GB / month',
+    },
+  },
+  '/vds': {
+    canonicalPath: '/vds',
+    title: 'VDS Hosting India — Virtual Dedicated Servers | Hypebite',
+    description:
+      'Explore dedicated-resource VDS hosting in India for heavy game networks, databases, and custom workloads. Scope custom CPU, RAM, and NVMe sizing with Hypebite.',
+    twitterDescription: 'Dedicated-resource VDS hosting in India scoped to your workload.',
+    ogImagePath: '/og-vps.png',
+    ogImageAlt: 'Hypebite VDS Hosting India',
+    ogType: 'website',
+    schemaName: 'VDS Hosting India',
+    breadcrumbLabel: 'VDS Hosting',
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  '/faq': {
+    canonicalPath: '/faq',
+    title: 'Frequently Asked Questions — Hosting, Billing & Ping | Hypebite',
+    description:
+      'Answers to common questions about Hypebite Minecraft hosting, Discord bots, VPS, INR billing, DDoS protection, locations, and server upgrades.',
+    twitterDescription: 'FAQ for Hypebite Minecraft, Game Server, Discord Bot & VPS hosting.',
+    ogImagePath: '/og-image.png',
+    ogImageAlt: 'Hypebite Hosting FAQ',
+    ogType: 'website',
+    schemaName: 'Hosting FAQ',
+    breadcrumbLabel: 'FAQ',
+    priority: '0.7',
+    changefreq: 'monthly',
+  },
+  '/blog': {
+    canonicalPath: '/blog',
+    title: 'Hosting Guides, Minecraft Tutorials & Blog | Hypebite',
+    description:
+      'Original guides for Indian server owners: Minecraft RAM sizing, lag/TPS tuning, Paper vs Fabric vs Forge, Geyser crossplay, Discord bots, and DNS setup.',
+    twitterDescription: 'Technical guides for Minecraft, Discord bots, and VPS hosting in India.',
+    ogImagePath: '/og-image.png',
+    ogImageAlt: 'Hypebite Guides and Blog',
+    ogType: 'website',
+    pageType: 'CollectionPage',
+    schemaName: 'Hypebite Guides & Blog',
+    breadcrumbLabel: 'Blog',
+    priority: '0.85',
+    changefreq: 'weekly',
+  },
+  '/tools': {
+    canonicalPath: '/tools',
+    title: 'Free Minecraft & Hosting Calculators & Tools | Hypebite',
+    description:
+      'Free zero-signup tools for server owners: Minecraft RAM calculator, INR price calculator, hourly lab calculator, Discord bot cost tool, MOTD & server.properties generators.',
+    twitterDescription: 'Free Minecraft RAM, price, MOTD, server.properties & Discord bot calculators.',
+    ogImagePath: '/og-image.png',
+    ogImageAlt: 'Hypebite Free Hosting Tools',
+    ogType: 'website',
+    pageType: 'CollectionPage',
+    schemaName: 'Free Hosting Tools & Calculators',
+    breadcrumbLabel: 'Tools',
+    priority: '0.85',
+    changefreq: 'weekly',
+  },
+  '/tools/minecraft-ram-calculator': {
+    canonicalPath: '/tools/minecraft-ram-calculator',
+    title: 'Minecraft RAM Calculator (Java, Plugins & Modpacks) | Hypebite',
+    description: 'Estimate starting RAM for Vanilla, Paper, Fabric, or Forge Minecraft servers with transparent hardware assumptions.',
+    ogImagePath: '/og-minecraft-standard.png',
+    ogImageAlt: 'Minecraft RAM Calculator',
+    schemaName: 'Minecraft RAM Calculator',
+    breadcrumbLabel: 'RAM Calculator',
+    breadcrumbParent: { name: 'Tools', path: '/tools' },
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  '/tools/minecraft-price-calculator': {
+    canonicalPath: '/tools/minecraft-price-calculator',
+    title: 'Minecraft Hosting Price Calculator India (INR) | Hypebite',
+    description: 'Compare Budget (₹35/GB), Standard (₹60/GB), and Premium (₹70/GB) Minecraft server pricing across weekly, monthly, and yearly billing.',
+    ogImagePath: '/og-minecraft-budget.png',
+    ogImageAlt: 'Minecraft Hosting Price Calculator India',
+    schemaName: 'Minecraft Price Calculator',
+    breadcrumbLabel: 'Price Calculator',
+    breadcrumbParent: { name: 'Tools', path: '/tools' },
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  '/tools/hourly-cost-calculator': {
+    canonicalPath: '/tools/hourly-cost-calculator',
+    title: 'Hourly Minecraft Server Cost Calculator (₹1–₹3/GB/hr) | Hypebite',
+    description: 'Calculate exact hourly testing lab cost for 1–128 GB RAM and 1–24 hours across Budget, Standard, and Premium tiers.',
+    ogImagePath: '/og-minecraft-budget.png',
+    ogImageAlt: 'Hourly Minecraft Cost Calculator',
+    schemaName: 'Hourly Cost Calculator',
+    breadcrumbLabel: 'Hourly Calculator',
+    breadcrumbParent: { name: 'Tools', path: '/tools' },
+    priority: '0.75',
+    changefreq: 'monthly',
+  },
+  '/tools/discord-bot-calculator': {
+    canonicalPath: '/tools/discord-bot-calculator',
+    title: 'Discord Bot Hosting Cost Calculator (INR) | Hypebite',
+    description: 'Match your Python or Node.js Discord bot workload to the right Hypebite plan starting at ₹30/month.',
+    ogImagePath: '/og-discord-bots.png',
+    ogImageAlt: 'Discord Bot Hosting Cost Calculator',
+    schemaName: 'Discord Bot Calculator',
+    breadcrumbLabel: 'Discord Bot Calculator',
+    breadcrumbParent: { name: 'Tools', path: '/tools' },
+    priority: '0.75',
+    changefreq: 'monthly',
+  },
+  '/tools/motd-generator': {
+    canonicalPath: '/tools/motd-generator',
+    title: 'Minecraft MOTD & Color Code Generator | Hypebite',
+    description: 'Design and preview your two-line Minecraft server MOTD with color codes and copy-ready server.properties output.',
+    ogImagePath: '/og-minecraft-standard.png',
+    ogImageAlt: 'Minecraft MOTD Generator',
+    schemaName: 'Minecraft MOTD Generator',
+    breadcrumbLabel: 'MOTD Generator',
+    breadcrumbParent: { name: 'Tools', path: '/tools' },
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  '/tools/server-properties-generator': {
+    canonicalPath: '/tools/server-properties-generator',
+    title: 'Minecraft server.properties Generator | Hypebite',
+    description: 'Generate a clean, copyable server.properties configuration with tuned view-distance, simulation-distance, and security defaults.',
+    ogImagePath: '/og-minecraft-standard.png',
+    ogImageAlt: 'Minecraft server.properties Generator',
+    schemaName: 'server.properties Generator',
+    breadcrumbLabel: 'server.properties Generator',
+    breadcrumbParent: { name: 'Tools', path: '/tools' },
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
   '/minecraft/budget': {
     canonicalPath: '/minecraft/budget',
     title: 'Budget Minecraft Server Hosting India (₹35/GB) — Hypebite',
@@ -519,7 +673,32 @@ export function getAllCanonicalRoutes(): CanonicalRouteEntry[] {
     });
   }
 
+  for (const article of BLOG_ARTICLES) {
+    entries.push({
+      path: `/blog/${article.slug}`,
+      priority: '0.75',
+      changefreq: 'monthly',
+    });
+  }
+
   return entries;
+}
+
+export function getAliasRedirect(rawPathname: string): string | null {
+  const withoutQuery = rawPathname.split('?')[0]?.split('#')[0] ?? '/';
+  const cleaned = withoutQuery.replace(/\/+$/, '');
+  const normalized = cleaned.length > 0 ? cleaned.toLowerCase() : '/';
+  return PATH_ALIASES[normalized] ?? null;
+}
+
+export function isKnownSeoPath(rawPathname: string): boolean {
+  const normalized = normalizeSeoPath(rawPathname);
+  if (normalized === '/pay') return true;
+  if (ROUTE_SEO_ENTRIES[normalized]) return true;
+  const gameSlug = parseGameSlugFromPath(normalized);
+  if (gameSlug && getGameBySlug(gameSlug)) return true;
+  if (normalized.startsWith('/blog/') && getBlogArticleBySlug(normalized.slice('/blog/'.length))) return true;
+  return false;
 }
 
 export function normalizeSeoPath(rawPathname: string): string {
@@ -560,6 +739,36 @@ export function getSeoForPath(rawPathname: string): ResolvedPageSeo {
           unitText: 'per month',
         },
       };
+    } else if (normalized === '/pay') {
+      entry = {
+        canonicalPath: '/pay',
+        title: 'Secure Checkout — Hypebite',
+        description: 'Complete your Hypebite invoice payment securely via Cashfree.',
+        ogImagePath: '/og-image.png',
+        ogImageAlt: 'Hypebite Secure Checkout',
+        schemaName: 'Secure Checkout',
+      };
+      isNotFound = true; // forces noindex, follow (never indexed!)
+    } else if (normalized.startsWith('/blog/')) {
+      const article = getBlogArticleBySlug(normalized.slice('/blog/'.length));
+      if (article) {
+        entry = {
+          canonicalPath: `/blog/${article.slug}`,
+          title: `${article.title} | Hypebite`,
+          description: article.description,
+          twitterDescription: article.description,
+          ogImagePath: article.category === 'Discord Bots' ? '/og-discord-bots.png' : article.category === 'VPS & Infra' ? '/og-vps.png' : '/og-minecraft-standard.png',
+          ogImageAlt: article.title,
+          ogType: 'article',
+          pageType: 'WebPage',
+          schemaName: article.title,
+          breadcrumbLabel: article.title,
+          breadcrumbParent: { name: 'Blog', path: '/blog' },
+        };
+      } else {
+        entry = NOT_FOUND_SEO;
+        isNotFound = true;
+      }
     } else {
       entry = NOT_FOUND_SEO;
       isNotFound = true;
@@ -748,6 +957,25 @@ export function buildJsonLd(seo: ResolvedPageSeo): string {
       };
     }
     graph.push(serviceNode);
+  }
+
+  const normalized = seo.canonicalPath;
+  if (normalized.startsWith('/blog/')) {
+    const article = getBlogArticleBySlug(normalized.slice('/blog/'.length));
+    if (article) {
+      graph.push({
+        '@type': 'BlogPosting',
+        '@id': `${seo.canonicalUrl}#article`,
+        headline: article.title,
+        description: article.description,
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt,
+        author: { '@type': 'Organization', name: article.author },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        mainEntityOfPage: { '@id': `${seo.canonicalUrl}#webpage` },
+        image: seo.ogImageUrl,
+      });
+    }
   }
 
   if (seo.isHome) {

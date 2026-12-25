@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer as createViteServer } from 'vite';
-import { injectSeoIntoHtml } from './src/config/seo.ts';
+import { getAliasRedirect, injectSeoIntoHtml, isKnownSeoPath } from './src/config/seo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -490,15 +490,37 @@ async function startServer() {
     );
 
     app.get('*', (req, res) => {
+      const aliasTarget = getAliasRedirect(req.path);
+      if (aliasTarget && aliasTarget !== req.path) {
+        res.redirect(301, aliasTarget);
+        return;
+      }
+      const dist404File = path.resolve(distDir, '404.html');
+      const isKnown = isKnownSeoPath(req.path);
+      if (!isKnown && fs.existsSync(dist404File)) {
+        res
+          .status(404)
+          .set({ 'Content-Type': 'text/html; charset=utf-8' })
+          .sendFile(dist404File);
+        return;
+      }
+      const routeHtmlFile = path.resolve(distDir, req.path.replace(/^\/+/, ''), 'index.html');
+      if (isKnown && fs.existsSync(routeHtmlFile)) {
+        res
+          .status(200)
+          .set({ 'Content-Type': 'text/html; charset=utf-8' })
+          .sendFile(routeHtmlFile);
+        return;
+      }
       const template =
         cachedDistIndexHtml ??
         (fs.existsSync(distIndexFile)
           ? fs.readFileSync(distIndexFile, 'utf-8')
           : null);
       if (template) {
-        const html = injectSeoIntoHtml(template, req.path);
+        const html = injectSeoIntoHtml(template, isKnown ? req.path : '/__404__');
         res
-          .status(200)
+          .status(isKnown ? 200 : 404)
           .set({ 'Content-Type': 'text/html; charset=utf-8' })
           .send(html);
       } else {

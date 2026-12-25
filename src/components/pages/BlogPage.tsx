@@ -1,0 +1,167 @@
+import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, Copy, Search } from 'lucide-react';
+import { useState } from 'react';
+import { BLOG_ARTICLES, getBlogArticleBySlug } from '../../config/blogArticles';
+import { Footer } from '../Footer';
+import { Header } from '../Header';
+
+interface BlogPageProps {
+  currentPath: string;
+  slug?: string | null;
+  onNavigate: (path: string) => void;
+}
+
+export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<string>('All');
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+
+  const article = slug ? getBlogArticleBySlug(slug) : undefined;
+  const categories = ['All', 'Minecraft', 'Discord Bots', 'VPS & Infra', 'Domains & Tools'];
+  const filtered = BLOG_ARTICLES.filter((a) => {
+    const matchCat = category === 'All' || a.category === category;
+    const ql = query.trim().toLowerCase();
+    const matchQ = !ql || `${a.title} ${a.description} ${a.category}`.toLowerCase().includes(ql);
+    return matchCat && matchQ;
+  });
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-primary)]">
+      <Header currentPath={currentPath} onNavigate={onNavigate} onOpenActionModal={() => onNavigate('/minecraft/budget')} />
+      <main className="mx-auto max-w-5xl px-5 pb-20 pt-28 space-y-8">
+        {slug && article ? (
+          <>
+            <nav aria-label="Breadcrumb" className="text-xs text-zinc-400">
+              <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('/'); }} className="hover:text-white">Home</a>
+              <span className="mx-2">/</span>
+              <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }} className="hover:text-white">Blog</a>
+              <span className="mx-2">/</span>
+              <span className="text-zinc-200">{article.title}</span>
+            </nav>
+
+            <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }} className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white">
+              <ArrowLeft className="size-3.5" /> All guides
+            </a>
+
+            <article className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-10 space-y-6">
+              <header className="space-y-3 border-b border-white/10 pb-6">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-300">
+                  {article.category}
+                </span>
+                <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl">
+                  {article.title}
+                </h1>
+                <p className="text-sm text-zinc-400">{article.description}</p>
+                <div className="flex flex-wrap gap-4 text-xs text-zinc-500">
+                  <span>By {article.author}</span>
+                  <span className="inline-flex items-center gap-1"><Clock className="size-3.5" /> {article.readingMinutes} min read</span>
+                  <span>Updated {article.updatedAt}</span>
+                </div>
+              </header>
+
+              <nav aria-label="Table of contents" className="rounded-xl border border-white/10 bg-black/30 p-4 text-xs space-y-1.5">
+                <p className="font-semibold uppercase tracking-wider text-zinc-400">On this page</p>
+                <ul className="space-y-1 text-zinc-300">
+                  {article.sections.map((s, i) => (
+                    <li key={i}><a href={`#sec-${i}`} className="hover:underline">{s.heading}</a></li>
+                  ))}
+                </ul>
+              </nav>
+
+              {article.sections.map((s, i) => (
+                <section id={`sec-${i}`} key={i} className="space-y-2.5">
+                  <h2 className="text-xl font-semibold text-white">{s.heading}</h2>
+                  <p className="text-sm leading-relaxed text-zinc-300">{s.body}</p>
+                  {s.bullets && (
+                    <ul className="list-disc space-y-1 pl-5 text-sm text-zinc-300">
+                      {s.bullets.map((b, bi) => <li key={bi}>{b}</li>)}
+                    </ul>
+                  )}
+                  {s.code && (
+                    <div className="relative rounded-xl border border-white/10 bg-black/50 p-4">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void navigator.clipboard?.writeText(s.code || '');
+                          setCopiedIdx(i);
+                          setTimeout(() => setCopiedIdx(null), 1500);
+                        }}
+                        className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg border border-white/15 px-2 py-1 text-[10px] text-zinc-300 hover:bg-white/10"
+                      >
+                        {copiedIdx === i ? <><Check className="size-3" /> Copied</> : <><Copy className="size-3" /> Copy</>}
+                      </button>
+                      <pre className="overflow-x-auto pr-16 font-mono text-xs text-zinc-200"><code>{s.code}</code></pre>
+                    </div>
+                  )}
+                </section>
+              ))}
+
+              <div className="border-t border-white/10 pt-6">
+                <a
+                  href={article.relatedCta.to}
+                  onClick={(e) => { e.preventDefault(); onNavigate(article.relatedCta.to); }}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black hover:opacity-90"
+                >
+                  {article.relatedCta.label} <ArrowRight className="size-4" />
+                </a>
+              </div>
+            </article>
+          </>
+        ) : (
+          <>
+            <header className="space-y-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-300">
+                <BookOpen className="size-3.5" /> Guides &amp; Blog
+              </span>
+              <h1 className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight">
+                Hypebite Technical Guides
+              </h1>
+              <p className="max-w-2xl text-sm text-zinc-400">
+                Practical tutorials for Minecraft SMP owners, modded communities, Discord bot developers, and VPS admins in India.
+              </p>
+            </header>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="relative flex-1 min-w-[220px]">
+                <Search className="pointer-events-none absolute left-3 top-3 size-4 text-zinc-500" />
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search guides…"
+                  className="h-10 w-full rounded-xl border border-white/15 bg-white/[0.03] pl-9 pr-3 text-sm text-white placeholder:text-zinc-500"
+                />
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`rounded-full border px-3 py-1.5 text-xs ${category === cat ? 'border-white/60 bg-white/15 text-white' : 'border-white/10 text-zinc-400 hover:text-white'}`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((a) => (
+                <a
+                  key={a.slug}
+                  href={`/blog/${a.slug}`}
+                  onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`); }}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/30 space-y-2"
+                >
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">{a.category} · {a.readingMinutes} min</span>
+                  <h2 className="text-base font-semibold text-white">{a.title}</h2>
+                  <p className="text-xs text-zinc-400 line-clamp-3">{a.description}</p>
+                </a>
+              ))}
+            </div>
+          </>
+        )}
+      </main>
+      <Footer reducedMotion={false} onSelectService={(id) => onNavigate(id === 'discord-bots' ? '/discord-bots' : id === 'vps' ? '/vps' : '/minecraft-hosting')} onContactSupport={() => onNavigate('/contact')} onNavigate={onNavigate} />
+    </div>
+  );
+}

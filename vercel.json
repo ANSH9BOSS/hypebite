@@ -1,5 +1,18 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/hosting/discord-bots", "destination": "/discord-bots", "permanent": true },
+    { "source": "/hosting/vps", "destination": "/vps", "permanent": true },
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/report-abuse", "destination": "/abuse", "permanent": true },
+    { "source": "/staff-application", "destination": "/careers", "permanent": true },
+    { "source": "/join-our-team", "destination": "/careers", "permanent": true },
+    { "source": "/terms", "destination": "/terms-of-service", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/service-level-agreement", "destination": "/sla", "permanent": true },
+    { "source": "/billing", "destination": "/billing-policy", "permanent": true },
+    { "source": "/refunds", "destination": "/refund-policy", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api/payments/checkout/exchange",
@@ -8,10 +21,6 @@
     {
       "source": "/api/payments/checkout/status",
       "destination": "https://billing.hypebite.host/api/payments/checkout/status"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [

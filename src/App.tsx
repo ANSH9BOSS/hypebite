@@ -124,6 +124,31 @@ const NotFoundPage = lazy(() =>
     default: m.NotFoundPage,
   }))
 );
+const MinecraftHubPage = lazy(() =>
+  import('./components/pages/MinecraftHubPage').then((m) => ({
+    default: m.MinecraftHubPage,
+  }))
+);
+const BlogPage = lazy(() =>
+  import('./components/pages/BlogPage').then((m) => ({
+    default: m.BlogPage,
+  }))
+);
+const ToolsPage = lazy(() =>
+  import('./components/pages/ToolsPage').then((m) => ({
+    default: m.ToolsPage,
+  }))
+);
+const FaqPage = lazy(() =>
+  import('./components/pages/FaqPage').then((m) => ({
+    default: m.FaqPage,
+  }))
+);
+const VdsPage = lazy(() =>
+  import('./components/pages/VdsPage').then((m) => ({
+    default: m.VdsPage,
+  }))
+);
 
 function normalizePath(rawPath: string): string {
   const cleaned = rawPath.replace(/\/+$/, '');
@@ -601,6 +626,48 @@ function HypebiteRouter() {
     return (
       <Suspense fallback={renderRouteFallback}>
         <RefundPolicyPage currentPath="/refund-policy" onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (pathname === '/minecraft-hosting') {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <MinecraftHubPage currentPath={pathname} onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (pathname === '/vds') {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <VdsPage currentPath={pathname} onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (pathname === '/faq') {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <FaqPage currentPath={pathname} onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (pathname === '/blog' || pathname.startsWith('/blog/')) {
+    const slug = pathname.startsWith('/blog/') ? decodeURIComponent(pathname.slice('/blog/'.length)) : null;
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <BlogPage currentPath={pathname} slug={slug} onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
+  if (pathname === '/tools' || pathname.startsWith('/tools/')) {
+    const toolSlug = pathname.startsWith('/tools/') ? decodeURIComponent(pathname.slice('/tools/'.length)) : null;
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <ToolsPage currentPath={pathname} toolSlug={toolSlug} onNavigate={navigate} />
       </Suspense>
     );
   }
