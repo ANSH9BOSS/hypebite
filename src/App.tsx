@@ -114,6 +114,11 @@ const GameHostingPage = lazy(() =>
     default: m.GameHostingPage,
   }))
 );
+const PayPage = lazy(() =>
+  import('./components/pages/PayPage').then((m) => ({
+    default: m.PayPage,
+  }))
+);
 const NotFoundPage = lazy(() =>
   import('./components/pages/NotFoundPage').then((m) => ({
     default: m.NotFoundPage,
@@ -488,6 +493,14 @@ function HypebiteRouter() {
           onActiveIndexChange={setVpsActiveIndex}
           onNavigate={navigate}
         />
+      </Suspense>
+    );
+  }
+
+  if (pathname === '/pay') {
+    return (
+      <Suspense fallback={renderRouteFallback}>
+        <PayPage />
       </Suspense>
     );
   }
