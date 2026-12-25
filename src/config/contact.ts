@@ -119,7 +119,7 @@ export const LEADERSHIP_TEAM: TeamMemberProfile[] = [
     name: 'Sagar Mandal',
     role: 'Founder',
     initials: 'SM',
-    avatarSrc: '/assets/team/sagar.jpg',
+    avatarSrc: '/assets/team/sagar.webp',
     mailboxId: 'co-founder',
   },
   {
@@ -127,7 +127,7 @@ export const LEADERSHIP_TEAM: TeamMemberProfile[] = [
     name: 'Pratham Singla',
     role: 'Founder',
     initials: 'PS',
-    avatarSrc: '/assets/team/pratham.jpg',
+    avatarSrc: '/assets/team/pratham.webp',
     mailboxId: 'founder',
   },
 ];

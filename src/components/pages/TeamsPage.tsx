@@ -120,7 +120,9 @@ function LeadershipCard({
             <img
               src={member.avatarSrc}
               alt={`${member.name} — ${member.role}`}
-              loading="eager"
+              width={128}
+              height={128}
+              loading="lazy"
               decoding="async"
               className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
             />

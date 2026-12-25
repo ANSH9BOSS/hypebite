@@ -122,6 +122,8 @@ export function VdsSection({ reducedMotion }: VdsSectionProps) {
             <img
               src="/assets/optimized/hero-vps.webp"
               alt="Hypebite VDS Dedicated Server Infrastructure"
+              width={960}
+              height={600}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover object-center"

@@ -352,8 +352,11 @@ export function MoreGamesSection({
                           <img
                             src={game.coverSrc}
                             alt={`${game.name} server hosting`}
+                            width={640}
+                            height={400}
                             loading="lazy"
                             decoding="async"
+                            onError={(e) => { (e.currentTarget as HTMLImageElement).style.visibility = 'hidden'; }}
                             className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                           />
                           <div

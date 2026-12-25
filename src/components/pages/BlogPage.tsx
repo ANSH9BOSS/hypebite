@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, Copy, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { pushEvent } from '../../lib/analytics';
+import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { BLOG_ARTICLES, getBlogArticleBySlug } from '../../config/blogArticles';
 import { Footer } from '../Footer';
 import { Header } from '../Header';
@@ -13,7 +14,14 @@ interface BlogPageProps {
 
 export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
   const [query, setQuery] = useState('');
+  const debouncedQuery = useDebouncedValue(query, 250);
   const [category, setCategory] = useState<string>('All');
+  const [page, setPage] = useState<number>(() => {
+    if (typeof window === 'undefined') return 1;
+    const p = Number(new URLSearchParams(window.location.search).get('page') || 1);
+    return Number.isFinite(p) && p >= 1 ? Math.floor(p) : 1;
+  });
+  const [pageSize, setPageSize] = useState<number>(10);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
   const article = slug ? getBlogArticleBySlug(slug) : undefined;
@@ -27,10 +35,24 @@ export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
   const categories = ['All', 'Minecraft', 'Discord Bots', 'VPS & Infra', 'Domains & Tools'];
   const filtered = BLOG_ARTICLES.filter((a) => {
     const matchCat = category === 'All' || a.category === category;
-    const ql = query.trim().toLowerCase();
+    const ql = debouncedQuery.trim().toLowerCase();
     const matchQ = !ql || `${a.title} ${a.description} ${a.category}`.toLowerCase().includes(ql);
     return matchCat && matchQ;
   });
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const pagedArticles = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+  const goToPage = (next: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, next));
+    setPage(clamped);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (clamped === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', String(clamped));
+      window.history.replaceState({}, '', `${url.pathname}${url.search}`);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-primary)]">
@@ -147,7 +169,7 @@ export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setCategory(cat)}
+                    onClick={() => { setCategory(cat); goToPage(1); }}
                     className={`rounded-full border px-3 py-1.5 text-xs ${category === cat ? 'border-white/60 bg-white/15 text-white' : 'border-white/10 text-zinc-400 hover:text-white'}`}
                   >
                     {cat}
@@ -157,7 +179,7 @@ export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((a) => (
+              {pagedArticles.map((a) => (
                 <a
                   key={a.slug}
                   href={`/blog/${a.slug}`}
@@ -170,6 +192,61 @@ export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
                 </a>
               ))}
             </div>
+
+            {filtered.length === 0 ? (
+              <p className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center text-sm text-zinc-400">
+                No guides matched &ldquo;{debouncedQuery}&rdquo;. Try another keyword or category.
+              </p>
+            ) : (
+              <nav aria-label="Blog pagination" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3 text-xs text-zinc-400">
+                <div className="flex items-center gap-3">
+                  <span className="tabular-nums">
+                    {(safePage - 1) * pageSize + 1}–{Math.min(filtered.length, safePage * pageSize)} of {filtered.length} guides
+                  </span>
+                  <select
+                    aria-label="Guides per page"
+                    value={pageSize}
+                    onChange={(e) => { setPageSize(Number(e.target.value)); goToPage(1); }}
+                    className="h-7 rounded-lg border border-white/15 bg-black/50 px-2 text-xs text-white"
+                  >
+                    {[10, 20, 50, 100].map((n) => (
+                      <option key={n} value={n}>{n} / page</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href={safePage > 1 ? `/blog${safePage - 1 > 1 ? `?page=${safePage - 1}` : ''}` : '/blog'}
+                    rel="prev"
+                    aria-disabled={safePage <= 1}
+                    onClick={(e) => { e.preventDefault(); if (safePage > 1) goToPage(safePage - 1); }}
+                    className={`rounded-lg border px-3 py-1.5 font-medium ${safePage <= 1 ? 'pointer-events-none border-white/10 text-zinc-600' : 'border-white/20 text-white hover:bg-white/10'}`}
+                  >
+                    Prev
+                  </a>
+                  {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((p) => (
+                    <a
+                      key={p}
+                      href={p === 1 ? '/blog' : `/blog?page=${p}`}
+                      aria-current={p === safePage ? 'page' : undefined}
+                      onClick={(e) => { e.preventDefault(); goToPage(p); }}
+                      className={`rounded-lg border px-2.5 py-1.5 font-medium tabular-nums ${p === safePage ? 'border-white bg-white text-black' : 'border-white/15 text-zinc-300 hover:bg-white/10'}`}
+                    >
+                      {p}
+                    </a>
+                  ))}
+                  <a
+                    href={safePage < totalPages ? `/blog?page=${safePage + 1}` : `/blog?page=${totalPages}`}
+                    rel="next"
+                    aria-disabled={safePage >= totalPages}
+                    onClick={(e) => { e.preventDefault(); if (safePage < totalPages) goToPage(safePage + 1); }}
+                    className={`rounded-lg border px-3 py-1.5 font-medium ${safePage >= totalPages ? 'pointer-events-none border-white/10 text-zinc-600' : 'border-white/20 text-white hover:bg-white/10'}`}
+                  >
+                    Next
+                  </a>
+                </div>
+              </nav>
+            )}
           </>
         )}
       </main>
