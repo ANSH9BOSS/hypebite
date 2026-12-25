@@ -612,10 +612,8 @@ export function TrustpilotSupportSection({
                       Live Trustpilot feed connected to trustpilot.hypebite.host
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#9c9fb1]">
-                      Latest customer reviews load directly from Hypebite&apos;s
-                      Trustpilot page. Live fetching is currently unavailable in
-                      this preview environment—open Trustpilot directly or retry
-                      the feed.
+                      Read verified customer reviews directly on Hypebite&apos;s
+                      Trustpilot profile or retry fetching the live feed.
                     </p>
                   </div>
 

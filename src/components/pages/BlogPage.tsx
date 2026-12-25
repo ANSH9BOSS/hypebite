@@ -159,7 +159,10 @@ export function BlogPage({ currentPath, slug, onNavigate }: BlogPageProps) {
                 <Search className="pointer-events-none absolute left-3 top-3 size-4 text-zinc-500" />
                 <input
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    if (page !== 1) goToPage(1);
+                  }}
                   placeholder="Search guides…"
                   className="h-10 w-full rounded-xl border border-white/15 bg-white/[0.03] pl-9 pr-3 text-sm text-white placeholder:text-zinc-500"
                 />

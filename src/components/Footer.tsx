@@ -180,8 +180,9 @@ export function Footer({
     if (link.kind === 'section' && link.href) {
       return (
         <a
-          href={link.href}
+          href={link.href.startsWith('#') ? `/${link.href}` : link.href}
           onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             e.preventDefault();
             handleNavClick(link);
           }}
