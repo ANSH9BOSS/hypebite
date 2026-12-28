@@ -256,7 +256,7 @@ export function PayPage() {
       {/* Header */}
       <header className="border-b border-white/10 bg-[#0d0d10]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
-          <a href="https://hypebite.host" className="flex items-center gap-2.5">
+          <a href="https://www.hypebite.host" className="flex items-center gap-2.5">
             <img
               src="/assets/optimized/hypebite-logo.webp"
               alt="HypeBite Hosting"

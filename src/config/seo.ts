@@ -6,7 +6,7 @@ import {
 } from './games';
 import { BLOG_ARTICLES, getBlogArticleBySlug } from './blogArticles';
 
-export const SITE_ORIGIN = 'https://hypebite.host';
+export const SITE_ORIGIN = 'https://www.hypebite.host';
 export const SITE_NAME = 'Hypebite';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;

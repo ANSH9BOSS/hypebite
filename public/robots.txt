@@ -3,5 +3,5 @@ Allow: /
 Disallow: /pay
 Disallow: /api/
 
-Sitemap: https://hypebite.host/sitemap.xml
-Sitemap: https://hypebite.host/image-sitemap.xml
+Sitemap: https://www.hypebite.host/sitemap.xml
+Sitemap: https://www.hypebite.host/image-sitemap.xml
