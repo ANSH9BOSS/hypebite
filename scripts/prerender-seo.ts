@@ -107,7 +107,8 @@ function buildSemanticRootFallback(rawPathname: string): string {
       )}</a>`
   ).join('\n          ');
 
-  return `<div id="root">
+  return `<div id="root"></div>
+    <noscript>
       <main style="max-width:72rem;margin:0 auto;padding:6rem 1.5rem 4rem;color:#f8fafc;">
         <h1 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.1;margin:0;">${heading}</h1>
         <p style="margin-top:1rem;max-width:44rem;color:#a1a1aa;font-size:1.05rem;line-height:1.6;">${description}</p>
@@ -117,7 +118,7 @@ function buildSemanticRootFallback(rawPathname: string): string {
           ${linksHtml}
         </nav>
       </main>
-    </div>`;
+    </noscript>`;
 }
 
 function renderRouteHtml(html: string, rawPathname: string): string {
