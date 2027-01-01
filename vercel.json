@@ -1,0 +1,86 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/hosting/discord-bots", "destination": "/discord-bots", "permanent": true },
+    { "source": "/hosting/vps", "destination": "/vps", "permanent": true },
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/report-abuse", "destination": "/abuse", "permanent": true },
+    { "source": "/staff-application", "destination": "/careers", "permanent": true },
+    { "source": "/join-our-team", "destination": "/careers", "permanent": true },
+    { "source": "/terms", "destination": "/terms-of-service", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/service-level-agreement", "destination": "/sla", "permanent": true },
+    { "source": "/billing", "destination": "/billing-policy", "permanent": true },
+    { "source": "/refunds", "destination": "/refund-policy", "permanent": true },
+    { "source": "/status", "destination": "https://status.hypebite.host/", "permanent": true },
+    { "source": "/status/(.*)", "destination": "https://status.hypebite.host/", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/payments/checkout/exchange",
+      "destination": "https://billing.hypebite.host/api/payments/checkout/exchange"
+    },
+    {
+      "source": "/api/payments/checkout/status",
+      "destination": "https://billing.hypebite.host/api/payments/checkout/status"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/fd9796d042dd428c8e952fa2e0bf512a.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/pay",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, private, max-age=0"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
