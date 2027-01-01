@@ -6,7 +6,7 @@ import {
   type BillingCycle,
 } from '../../config/billing';
 import type { DiscordBotHostingPlan } from '../../config/discordBotHosting';
-import { HYPEBITE_BILLING_URL } from '../../config/minecraftHosting';
+import { buildBillingUrl } from '../../config/billing';
 import { MC_EASE_PRIMARY, MC_TIMING } from '../../config/minecraftMotion';
 import { AnimatedPrice } from '../minecraft/AnimatedPrice';
 import { BorderBeamPanel } from '../ui/border-beam-panel';
@@ -203,9 +203,7 @@ export function DiscordBotOrderSummary({
         <div className="mt-5">
           {confirmedPlan ? (
             <motion.a
-              href={HYPEBITE_BILLING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={buildBillingUrl('/discord-bots')}
               whileHover={reducedMotion ? undefined : { y: -1.5, scale: 1.01 }}
               whileTap={reducedMotion ? undefined : { scale: 0.985 }}
               transition={{

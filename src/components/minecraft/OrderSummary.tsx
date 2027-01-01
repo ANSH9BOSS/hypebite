@@ -1,6 +1,6 @@
 import { CheckCircle2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { getBillingCycleOption } from '../../config/billing';
+import { buildBillingUrl, getBillingCycleOption } from '../../config/billing';
 import {
   calculateMinecraftPlanPrice,
   clampTestingHours,
@@ -287,6 +287,7 @@ export function OrderSummary({
         <div className="mt-5">
           <BillingRedirectButton
             disabled={!hasSelection}
+            href={buildBillingUrl(`/minecraft/${tier.id}`)}
             onCheckoutClick={() => {
               if (totalPrice === null || effectiveRamGb === null) return;
               trackBeginCheckout(

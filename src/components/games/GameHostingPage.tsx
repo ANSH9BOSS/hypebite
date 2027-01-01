@@ -31,7 +31,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { HYPEBITE_DISCORD_INVITE_URL } from '../../config/community';
+import { buildBillingUrl } from '../../config/billing';
 import { GAME_COVER_IMAGES } from '../../config/gameCovers';
 import {
   GAME_CATEGORIES,
@@ -174,7 +174,9 @@ export function GameHostingPage({
   }, [directoryCards, searchQuery, selectedCategory, sortBy]);
 
   const handleOrderPlan = () => {
-    onNavigate('/contact');
+    window.location.href = buildBillingUrl(
+      activeGame ? `/games/${activeGame.slug}` : '/games'
+    );
   };
 
   const pageBg = isLight
@@ -715,42 +717,26 @@ export function GameHostingPage({
                         </ul>
                       </div>
 
-                      {HYPEBITE_DISCORD_INVITE_URL ? (
-                        <a
-                          href={HYPEBITE_DISCORD_INVITE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`mt-7 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-[13.5px] font-bold transition-all duration-150 ${
-                            isPopular
-                              ? isLight
-                                ? 'bg-[#090909] text-white hover:bg-[#27272a]'
-                                : 'bg-white text-[#090909] hover:bg-zinc-200'
-                              : isLight
-                                ? 'border border-[#d4d4d8] bg-white text-[#090909] hover:bg-[#e4e4e7]'
-                                : 'border border-white/[0.14] bg-white/[0.06] text-white hover:bg-white/[0.12]'
-                          }`}
-                        >
-                          Order via Support Ticket
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={handleOrderPlan}
-                          className={`mt-7 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-[13.5px] font-bold transition-all duration-150 ${
-                            isPopular
-                              ? isLight
-                                ? 'bg-[#090909] text-white hover:bg-[#27272a]'
-                                : 'bg-white text-[#090909] hover:bg-zinc-200'
-                              : isLight
-                                ? 'border border-[#d4d4d8] bg-white text-[#090909] hover:bg-[#e4e4e7]'
-                                : 'border border-white/[0.14] bg-white/[0.06] text-white hover:bg-white/[0.12]'
-                          }`}
-                        >
-                          Order Now
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                        </button>
-                      )}
+                      <a
+                        href={buildBillingUrl(`/games/${activeGame.slug}`)}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                          e.preventDefault();
+                          handleOrderPlan();
+                        }}
+                        className={`mt-7 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-[13.5px] font-bold transition-all duration-150 ${
+                          isPopular
+                            ? isLight
+                              ? 'bg-[#090909] text-white hover:bg-[#27272a]'
+                              : 'bg-white text-[#090909] hover:bg-zinc-200'
+                            : isLight
+                              ? 'border border-[#d4d4d8] bg-white text-[#090909] hover:bg-[#e4e4e7]'
+                              : 'border border-white/[0.14] bg-white/[0.06] text-white hover:bg-white/[0.12]'
+                        }`}
+                      >
+                        Order on Billing
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      </a>
                     </motion.article>
                   );
                 })}

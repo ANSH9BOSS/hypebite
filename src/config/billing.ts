@@ -39,6 +39,13 @@ export function getBillingCycleOption(cycle: BillingCycle): BillingCycleOption {
   );
 }
 
+export const BILLING_ORIGIN = 'https://billing.hypebite.host';
+
+export function buildBillingUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `${BILLING_ORIGIN}${normalized}`;
+}
+
 export function calculateCyclePrice(
   monthlyAmount: number,
   cycle: BillingCycle

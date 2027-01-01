@@ -1,4 +1,6 @@
+import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { buildBillingUrl } from '../../config/billing';
 import { VPS_DISCORD_SUPPORT_TEXT } from '../../config/vpsHosting';
 import { MC_EASE_PRIMARY } from '../../config/minecraftMotion';
 import { AnimatedPrice } from '../minecraft/AnimatedPrice';
@@ -108,7 +110,19 @@ export function VPSEnquiryPanel() {
           {VPS_DISCORD_SUPPORT_TEXT}
         </p>
 
-        <div className="mt-5">
+        <div className="mt-5 flex flex-col gap-2.5">
+          <a
+            href={buildBillingUrl(`/vps?category=${encodeURIComponent(category.id)}`)}
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border-b-[3px] px-4 py-2.5 text-sm font-bold transition-opacity hover:opacity-95"
+            style={{
+              backgroundColor: 'var(--vps-accent)',
+              borderBottomColor: 'var(--vps-accent-deep)',
+              color: '#ffffff',
+            }}
+          >
+            <span>Continue to Billing</span>
+            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
           <DiscordActionButton
             label="Enquire on Discord"
             contextLabel={category.name}
