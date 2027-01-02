@@ -9,6 +9,7 @@ import {
 } from '../../config/minecraftHosting';
 import { MC_EASE_PRIMARY } from '../../config/minecraftMotion';
 import { trackBeginCheckout } from '../../lib/analytics';
+import { useLiveCatalog } from '../../lib/liveCatalog';
 import { BorderBeamPanel } from '../ui/border-beam-panel';
 import { AnimatedPrice } from './AnimatedPrice';
 import { BillingRedirectButton } from './BillingRedirectButton';
@@ -50,7 +51,8 @@ export function OrderSummary({
     testingCpu.id
   );
 
-  const totalPrice =
+  const { getMinecraftPlanPrice, getHourlyRatePerGb } = useLiveCatalog();
+  const baseTotalPrice =
     effectiveRamGb !== null
       ? calculateMinecraftPlanPrice(
           effectiveRamGb,
@@ -60,6 +62,34 @@ export function OrderSummary({
           testingCpu.id
         )
       : null;
+  const totalPrice =
+    effectiveRamGb !== null && baseTotalPrice !== null
+      ? isHourly
+        ? Math.round(effectiveRamGb * getHourlyRatePerGb(testingCpu.id, testingCpu.pricePerGbPerHour) * safeHours * 100) / 100
+        : getMinecraftPlanPrice(
+            tier.id,
+            confirmedPlan?.id ?? null,
+            effectiveRamGb,
+            billingCycle,
+            baseTotalPrice
+          )
+      : null;
+  const checkoutTargetUrl = (() => {
+    if (!hasSelection || effectiveRamGb === null) return buildBillingUrl(`/minecraft/${tier.id}`);
+    const params = new URLSearchParams();
+    if (isHourly) {
+      params.set('tier', testingCpu.id);
+      params.set('ram', String(effectiveRamGb));
+      params.set('hours', String(safeHours));
+      if (confirmedPlan && !isCustomRam) params.set('plan', confirmedPlan.id);
+      return buildBillingUrl(`/minecraft/testing?${params.toString()}`);
+    }
+    if (confirmedPlan) params.set('plan', confirmedPlan.id);
+    params.set('ram', String(effectiveRamGb));
+    params.set('cycle', billingCycle);
+    params.set('checkout', '1');
+    return buildBillingUrl(`/minecraft/${tier.id}?${params.toString()}`);
+  })();
 
   return (
     <aside aria-label="Order summary" className="lg:sticky lg:top-24">
@@ -287,7 +317,7 @@ export function OrderSummary({
         <div className="mt-5">
           <BillingRedirectButton
             disabled={!hasSelection}
-            href={buildBillingUrl(`/minecraft/${tier.id}`)}
+            href={checkoutTargetUrl}
             onCheckoutClick={() => {
               if (totalPrice === null || effectiveRamGb === null) return;
               trackBeginCheckout(

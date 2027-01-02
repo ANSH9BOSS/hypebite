@@ -16,6 +16,7 @@ import {
   type PlanetaryPlanId,
 } from '../../config/minecraftHosting';
 import { MC_EASE_PRIMARY, MC_TIMING } from '../../config/minecraftMotion';
+import { useLiveCatalog } from '../../lib/liveCatalog';
 import { WarpCarousel } from '../ui/warp-carousel';
 import { AnimatedPrice } from './AnimatedPrice';
 import { useTierTheme } from './TierThemeProvider';
@@ -54,18 +55,23 @@ export function MinecraftWarpPlanSelector({
     return () => mq.removeEventListener('change', update);
   }, []);
 
+  const { getMinecraftPlanPrice, getHourlyRatePerGb } = useLiveCatalog();
+  const isHourly = tier.billingMode === 'hourly';
   const safeHours = clampTestingHours(testingHours);
   const cycleOption = getBillingCycleOption(billingCycle);
   const totalPlans = PLANETARY_PLANS.length;
   const safeIndex = ((activeIndex % totalPlans) + totalPlans) % totalPlans;
   const activePlan = PLANETARY_PLANS[safeIndex];
-  const activePrice = calculateMinecraftPlanPrice(
+  const baseActivePrice = calculateMinecraftPlanPrice(
     activePlan.ramInGb,
     tier,
     billingCycle,
     safeHours,
     testingCpu.id
   );
+  const activePrice = isHourly
+    ? Math.round(activePlan.ramInGb * getHourlyRatePerGb(testingCpu.id, testingCpu.pricePerGbPerHour) * safeHours * 100) / 100
+    : getMinecraftPlanPrice(tier.id, activePlan.id, activePlan.ramInGb, billingCycle, baseActivePrice);
   const isActiveConfirmed = confirmedPlanId === activePlan.id;
 
   const warpCards = useMemo(
@@ -76,8 +82,16 @@ export function MinecraftWarpPlanSelector({
         billingCycle,
         safeHours,
         testingCpu.id
-      ),
-    [tier, confirmedPlanId, billingCycle, safeHours, testingCpu.id]
+      ).map((card, i) => {
+        const plan = PLANETARY_PLANS[i];
+        if (!plan) return card;
+        const baseP = calculateMinecraftPlanPrice(plan.ramInGb, tier, billingCycle, safeHours, testingCpu.id);
+        const liveP = isHourly
+          ? Math.round(plan.ramInGb * getHourlyRatePerGb(testingCpu.id, testingCpu.pricePerGbPerHour) * safeHours * 100) / 100
+          : getMinecraftPlanPrice(tier.id, plan.id, plan.ramInGb, billingCycle, baseP);
+        return liveP !== baseP ? { ...card, priceLabel: `₹${liveP}` } : card;
+      }),
+    [tier, confirmedPlanId, billingCycle, safeHours, testingCpu.id, testingCpu.pricePerGbPerHour, isHourly, getMinecraftPlanPrice, getHourlyRatePerGb]
   );
 
   const handlePrev = () => {

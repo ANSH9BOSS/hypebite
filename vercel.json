@@ -17,6 +17,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/catalog/plans",
+      "destination": "https://billing.hypebite.host/api/catalog/plans"
+    },
+    {
       "source": "/api/payments/checkout/exchange",
       "destination": "https://billing.hypebite.host/api/payments/checkout/exchange"
     },

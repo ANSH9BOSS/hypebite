@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { buildBillingUrl } from '../../config/billing';
+import { useLiveCatalog } from '../../lib/liveCatalog';
 import { GAME_COVER_IMAGES } from '../../config/gameCovers';
 import {
   GAME_CATEGORIES,
@@ -173,9 +174,11 @@ export function GameHostingPage({
     });
   }, [directoryCards, searchQuery, selectedCategory, sortBy]);
 
-  const handleOrderPlan = () => {
+  const { getGamePlanMonthlyPrice } = useLiveCatalog();
+  const handleOrderPlan = (planId?: string) => {
+    const base = activeGame ? `/games/${activeGame.slug}` : '/games';
     window.location.href = buildBillingUrl(
-      activeGame ? `/games/${activeGame.slug}` : '/games'
+      planId ? `${base}?plan=${encodeURIComponent(planId)}&cycle=monthly&checkout=1` : base
     );
   };
 
@@ -652,7 +655,7 @@ export function GameHostingPage({
 
                         <div className="mt-4 flex items-baseline gap-1 font-mono tabular-nums">
                           <span className="text-[32px] font-extrabold leading-none">
-                            {formatInrCurrency(plan.priceMonthly)}
+                            {formatInrCurrency(getGamePlanMonthlyPrice(`game-${activeGame.slug}-${plan.id}`, plan.priceMonthly))}
                           </span>
                           <span className={`text-[13px] ${mutedText}`}>
                             /month
@@ -718,11 +721,11 @@ export function GameHostingPage({
                       </div>
 
                       <a
-                        href={buildBillingUrl(`/games/${activeGame.slug}`)}
+                        href={buildBillingUrl(`/games/${activeGame.slug}?plan=${encodeURIComponent(`game-${activeGame.slug}-${plan.id}`)}&cycle=monthly&checkout=1`)}
                         onClick={(e) => {
                           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                           e.preventDefault();
-                          handleOrderPlan();
+                          handleOrderPlan(`game-${activeGame.slug}-${plan.id}`);
                         }}
                         className={`mt-7 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-[13.5px] font-bold transition-all duration-150 ${
                           isPopular

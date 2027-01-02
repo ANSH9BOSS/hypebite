@@ -8,6 +8,7 @@ import {
 import type { DiscordBotHostingPlan } from '../../config/discordBotHosting';
 import { buildBillingUrl } from '../../config/billing';
 import { MC_EASE_PRIMARY, MC_TIMING } from '../../config/minecraftMotion';
+import { useLiveCatalog } from '../../lib/liveCatalog';
 import { AnimatedPrice } from '../minecraft/AnimatedPrice';
 import { BorderBeamPanel } from '../ui/border-beam-panel';
 
@@ -24,10 +25,18 @@ export function DiscordBotOrderSummary({
   billingCycle,
   reducedMotion,
 }: DiscordBotOrderSummaryProps) {
+  const { getDiscordBotPlanPrice } = useLiveCatalog();
   const cycleOption = getBillingCycleOption(billingCycle);
   const totalPrice = confirmedPlan
-    ? calculateCyclePrice(confirmedPlan.monthlyPrice, billingCycle)
+    ? getDiscordBotPlanPrice(
+        confirmedPlan.id,
+        billingCycle,
+        calculateCyclePrice(confirmedPlan.monthlyPrice, billingCycle)
+      )
     : null;
+  const billingHref = confirmedPlan
+    ? buildBillingUrl(`/discord-bots?plan=${encodeURIComponent(confirmedPlan.id.startsWith('bot-') ? confirmedPlan.id : `bot-${confirmedPlan.id}`)}&cycle=${billingCycle}&checkout=1`)
+    : buildBillingUrl('/discord-bots');
   return (
     <aside aria-label="Order summary" className="lg:sticky lg:top-24">
       <BorderBeamPanel
@@ -203,7 +212,7 @@ export function DiscordBotOrderSummary({
         <div className="mt-5">
           {confirmedPlan ? (
             <motion.a
-              href={buildBillingUrl('/discord-bots')}
+              href={billingHref}
               whileHover={reducedMotion ? undefined : { y: -1.5, scale: 1.01 }}
               whileTap={reducedMotion ? undefined : { scale: 0.985 }}
               transition={{

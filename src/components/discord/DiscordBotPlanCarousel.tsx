@@ -24,6 +24,7 @@ import {
 import type { DiscordBotPlanId } from '../../config/discordBotPlans';
 import { formatInrCurrency } from '../../config/minecraftHosting';
 import { MC_EASE_PRIMARY, MC_TIMING } from '../../config/minecraftMotion';
+import { useLiveCatalog } from '../../lib/liveCatalog';
 import { AnimatedPrice } from '../minecraft/AnimatedPrice';
 import { WarpCarousel } from '../ui/warp-carousel';
 
@@ -57,16 +58,28 @@ export function DiscordBotPlanCarousel({
     return () => mq.removeEventListener('change', update);
   }, []);
 
+  const { getDiscordBotPlanPrice } = useLiveCatalog();
   const cycleOption = getBillingCycleOption(billingCycle);
   const totalPlans = DISCORD_BOT_HOSTING_PLANS.length;
   const safeIndex = ((activeIndex % totalPlans) + totalPlans) % totalPlans;
   const activePlan = DISCORD_BOT_HOSTING_PLANS[safeIndex];
-  const activePrice = calculateCyclePrice(activePlan.monthlyPrice, billingCycle);
+  const activePrice = getDiscordBotPlanPrice(
+    activePlan.id,
+    billingCycle,
+    calculateCyclePrice(activePlan.monthlyPrice, billingCycle)
+  );
   const isActiveConfirmed = confirmedPlanId === activePlan.id;
 
   const warpCards = useMemo(
-    () => buildDiscordBotWarpCards(confirmedPlanId, billingCycle),
-    [confirmedPlanId, billingCycle]
+    () =>
+      buildDiscordBotWarpCards(confirmedPlanId, billingCycle).map((card, i) => {
+        const plan = DISCORD_BOT_HOSTING_PLANS[i];
+        if (!plan) return card;
+        const baseP = calculateCyclePrice(plan.monthlyPrice, billingCycle);
+        const liveP = getDiscordBotPlanPrice(plan.id, billingCycle, baseP);
+        return liveP !== baseP ? { ...card, priceLabel: formatInrCurrency(liveP) } : card;
+      }),
+    [confirmedPlanId, billingCycle, getDiscordBotPlanPrice]
   );
 
   const handlePrev = () => {
